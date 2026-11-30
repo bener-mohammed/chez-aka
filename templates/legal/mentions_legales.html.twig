@@ -1,0 +1,173 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Mentions légales - Chez Aka{% endblock %}
+
+{% block body %}
+<main class="legal-page">
+    <div class="container">
+
+        <header class="legal-header">
+            <h1>Mentions légales</h1>
+            <p>
+                Informations relatives au site Chez Aka,
+                à son développement et à la protection
+                des données personnelles.
+            </p>
+        </header>
+
+        <section>
+            <h2>1. Présentation du site</h2>
+            <p>
+                Chez Aka est une application web consacrée
+                à un restaurant musical. Elle permet
+                notamment de consulter la carte,
+                de demander une réservation et
+                de préparer une commande Click & Collect.
+            </p>
+            <p>
+                Le site est actuellement développé
+                et testé dans un cadre pédagogique.
+                Il n'est pas encore exploité
+                comme service commercial public.
+            </p>
+        </section>
+
+        <section>
+            <h2>2. Conception et développement</h2>
+            <p>
+                Site conçu et développé par
+                <strong>Mohammed BENERROUA</strong>,
+                dans le cadre de la formation
+                Développeur Web et Web Mobile (DWWM).
+            </p>
+            <p>
+                Technologies utilisées :
+                PHP, Symfony, Twig, MySQL,
+                HTML, CSS et JavaScript.
+            </p>
+        </section>
+
+        <section>
+            <h2>3. Éditeur du site</h2>
+            <p>
+                Dans sa version actuelle, Chez Aka
+                constitue un projet de développement.
+                L'identité et les coordonnées de
+                l'éditeur responsable de son exploitation
+                seront publiées avant sa mise en ligne.
+            </p>
+        </section>
+
+        <section>
+            <h2>4. Hébergement</h2>
+            <p>
+                Le site fonctionne actuellement
+                dans un environnement de développement local.
+            </p>
+            <p>
+                Un hébergement auprès d'OVHcloud
+                est envisagé pour sa future publication.
+                Les coordonnées complètes de l'hébergeur
+                seront indiquées après la mise
+                en place effective du service.
+            </p>
+        </section>
+
+        <section>
+            <h2>5. Données personnelles</h2>
+            <p>
+                Les fonctionnalités de Chez Aka peuvent
+                nécessiter la collecte de données
+                telles que le nom, le prénom,
+                l'adresse e-mail, le numéro de téléphone
+                et les informations nécessaires
+                aux réservations et aux commandes.
+            </p>
+            <p>
+                L'application utilise les mécanismes
+                de sécurité de Symfony, notamment
+                l'authentification, les contrôles d'accès
+                et la protection CSRF des opérations
+                concernées.
+            </p>
+            <p>
+                Avant l'ouverture au public,
+                une politique de confidentialité
+                précisera le responsable du traitement,
+                les finalités, les bases légales,
+                les destinataires, les durées
+                de conservation ainsi que les modalités
+                d'exercice des droits des utilisateurs.
+            </p>
+        </section>
+
+        <section>
+            <h2>6. Paiement en ligne</h2>
+            <p>
+                Le module Click & Collect utilise
+                Stripe Checkout en environnement de test.
+                Les essais réalisés ne correspondent
+                pas à des transactions bancaires réelles.
+            </p>
+            <p>
+                Les informations de carte bancaire
+                sont saisies sur l'interface sécurisée
+                de Stripe et ne sont pas directement
+                enregistrées dans la base de données
+                de Chez Aka.
+            </p>
+        </section>
+
+        <section>
+            <h2>7. Cookies et sessions</h2>
+            <p>
+                L'application peut utiliser des cookies
+                techniques nécessaires à la gestion
+                des sessions et à l'authentification.
+            </p>
+            <p>
+                Avant toute utilisation d'outils de suivi
+                ou de cookies non essentiels,
+                leur nécessité et les obligations
+                d'information ou de consentement
+                seront examinées.
+            </p>
+        </section>
+
+        <section>
+            <h2>8. Propriété intellectuelle</h2>
+            <p>
+                Les textes, photographies, illustrations,
+                logos et autres éléments présents
+                sur le site peuvent être protégés
+                par le droit de la propriété intellectuelle.
+            </p>
+            <p>
+                Les autorisations nécessaires
+                à leur utilisation devront être vérifiées
+                avant la publication du site.
+            </p>
+        </section>
+
+        <section>
+            <h2>9. Accessibilité numérique</h2>
+            <p>
+                Le développement de Chez Aka prend
+                en compte la lisibilité des contenus,
+                la structure HTML et l'adaptation
+                des interfaces aux différents écrans.
+            </p>
+            <p>
+                Des validations HTML et CSS ont été
+                réalisées. Elles ne constituent toutefois
+                pas un audit complet selon le RGAA.
+                Une évaluation d'accessibilité plus
+                approfondie sera nécessaire avant
+                la mise en exploitation du service.
+            </p>
+        </section>
+
+    </div>
+</main>
+{% endblock %}
