@@ -1,57 +1,80 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Mon panier - Chez Aka{% endblock %}
+{% block title %}
+    Mon panier - Chez Aka
+{% endblock %}
 
 {% block body %}
-    <main>
+<main class="cart-page">
+
+    <header class="cart-heading">
+        <p class="cart-eyebrow">CLICK & COLLECT</p>
+
         <h1>Mon panier</h1>
 
-        {% for label, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="alert alert-{{ label }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
+        <p>
+            Retrouvez votre sélection avant
+            de valider votre commande.
+        </p>
+    </header>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">
+                {{ message }}
+            </div>
         {% endfor %}
+    {% endfor %}
 
-        {% if cart.items is empty %}
+    {% if cart.items is empty %}
 
-            <p>Votre panier est vide.</p>
+        <section class="cart-card cart-empty">
+            <h2>Votre panier est vide.</h2>
 
             <p>
-                <a href="{{ path('app_click_collect') }}">
-                    Voir les produits Click & Collect
-                </a>
+                Retrouvez les plats à emporter
+                dans notre sélection Click & Collect.
             </p>
 
-        {% else %}
+            <a
+                href="{{ path('app_click_collect') }}"
+                class="button"
+            >
+                Voir les produits
+            </a>
+        </section>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Produit</th>
-                        <th>Prix unitaire</th>
-                        <th>Quantité</th>
-                        <th>Total</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
+    {% else %}
 
-                <tbody>
+        <div class="cart-layout">
+
+            <section class="cart-card cart-items">
+
+                <h2>Votre sélection</h2>
+
+                <ul class="cart-product-list">
+
                     {% for item in cart.items %}
-                        <tr>
-                            <td>
-                                {{ item.product.name }}
-                            </td>
+                        <li class="cart-product">
 
-                            <td>
-                                {{ item.product.price
-                                    |number_format(2, ',', ' ')
-                                }} €
-                            </td>
+                            <div class="cart-product-info">
+                                <h3>
+                                    {{ item.product.name }}
+                                </h3>
 
-                            <td>
+                                <p>
+                                    Prix unitaire :
+                                    {{ item.product.price
+                                        |number_format(2, ',', ' ')
+                                    }} €
+                                </p>
+                            </div>
+
+                            <div class="cart-product-controls">
+
                                 <form
+                                    class="cart-quantity-form"
                                     method="post"
                                     action="{{ path(
                                         'app_cart_update',
@@ -66,29 +89,41 @@
                                         ) }}"
                                     >
 
-                                    <input
-                                        type="number"
-                                        name="quantity"
-                                        value="{{ item.quantity }}"
-                                        min="1"
-                                        required
+                                    <label
+                                        for="cart-quantity-{{ item.product.id }}"
                                     >
+                                        Quantité
+                                    </label>
 
-                                    <button type="submit">
-                                        Modifier
-                                    </button>
+                                    <div class="cart-quantity-actions">
+                                        <input
+                                            id="cart-quantity-{{ item.product.id }}"
+                                            type="number"
+                                            name="quantity"
+                                            value="{{ item.quantity }}"
+                                            min="1"
+                                            required
+                                        >
+
+                                        <button type="submit">
+                                            Modifier
+                                        </button>
+                                    </div>
                                 </form>
-                            </td>
 
-                            <td>
-                                {{ item.lineTotal
-                                    |number_format(2, ',', ' ')
-                                }} €
-                            </td>
+                                <div class="cart-product-total">
+                                    <span>Total</span>
 
-                            <td>
+                                    <strong>
+                                        {{ item.lineTotal
+                                            |number_format(2, ',', ' ')
+                                        }} €
+                                    </strong>
+                                </div>
+
                                 <form
                                     method="post"
+                                    class="cart-remove-form"
                                     action="{{ path(
                                         'app_cart_remove',
                                         { id: item.product.id }
@@ -102,57 +137,86 @@
                                         ) }}"
                                     >
 
-                                    <button type="submit">
+                                    <button
+                                        type="submit"
+                                        class="cart-remove-button"
+                                    >
                                         Supprimer
                                     </button>
                                 </form>
-                            </td>
-                        </tr>
+
+                            </div>
+
+                        </li>
                     {% endfor %}
-                </tbody>
-            </table>
 
-            <p>
-                Nombre d'articles :
-                <strong>
-                    {{ cart.totalQuantity }}
-                </strong>
-            </p>
+                </ul>
 
-            <p>
-                Total :
-                <strong>
-                    {{ cart.totalAmount
-                        |number_format(2, ',', ' ')
-                    }} €
-                </strong>
-            </p>
-            <p>
-                <a href="{{ path('app_checkout') }}">
+                <a
+                    class="cart-continue"
+                    href="{{ path('app_click_collect') }}"
+                >
+                    ← Continuer mes achats
+                </a>
+
+            </section>
+
+            <aside
+                class="cart-card cart-summary"
+                aria-label="Récapitulatif du panier"
+            >
+
+                <h2>Récapitulatif</h2>
+
+                <div class="cart-summary-line">
+                    <span>Nombre d'articles</span>
+
+                    <strong>
+                        {{ cart.totalQuantity }}
+                    </strong>
+                </div>
+
+                <div class="cart-summary-total">
+                    <strong>Total</strong>
+
+                    <strong>
+                        {{ cart.totalAmount
+                            |number_format(2, ',', ' ')
+                        }} €
+                    </strong>
+                </div>
+
+                <a
+                    href="{{ path('app_checkout') }}"
+                    class="button cart-checkout-button"
+                >
                     Valider ma commande
                 </a>
-            </p>
-            <p>
-                <a href="{{ path('app_click_collect') }}">
-                    Continuer mes achats
-                </a>
-            </p>
 
-            <form
-                method="post"
-                action="{{ path('app_cart_clear') }}"
-            >
-                <input
-                    type="hidden"
-                    name="_token"
-                    value="{{ csrf_token('cart_clear') }}"
+                <form
+                    class="cart-clear-form"
+                    method="post"
+                    action="{{ path('app_cart_clear') }}"
                 >
+                    <input
+                        type="hidden"
+                        name="_token"
+                        value="{{ csrf_token('cart_clear') }}"
+                    >
 
-                <button type="submit">
-                    Vider le panier
-                </button>
-            </form>
+                    <button
+                        type="submit"
+                        class="cart-clear-button"
+                    >
+                        Vider le panier
+                    </button>
+                </form>
 
-        {% endif %}
-    </main>
+            </aside>
+
+        </div>
+
+    {% endif %}
+
+</main>
 {% endblock %}

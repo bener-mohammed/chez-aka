@@ -1,33 +1,140 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Réserver une table - Chez Aka{% endblock %}
+{% block title %}
+    Réserver une table - Chez Aka
+{% endblock %}
 
 {% block body %}
-    <main>
+<main class="reservation-page">
+
+    <header class="reservation-heading">
+        <p class="reservation-eyebrow">
+            VOTRE SOIRÉE CHEZ AKA
+        </p>
+
         <h1>Réserver une table</h1>
 
         <p>
-            Les réservations sont soumises à confirmation par Chez Aka.
+            L'équipe Chez Aka confirmera votre demande
+            selon les disponibilités.
         </p>
+    </header>
 
-        {{ form_start(form) }}
+    <div class="reservation-layout">
 
-            {{ form_row(form.serviceDay) }}
-            {{ form_row(form.reservationTime) }}
-            {{ form_row(form.partySize) }}
-            {{ form_row(form.areaPreference) }}
+        <section class="reservation-card"
+                 aria-label="Formulaire de réservation">
 
-            {{ form_row(form.firstName) }}
-            {{ form_row(form.lastName) }}
-            {{ form_row(form.email) }}
-            {{ form_row(form.phoneNumber) }}
+            {{ form_start(form, {
+                attr: { class: 'booking-form' }
+            }) }}
 
-            {{ form_row(form.specialRequest) }}
+                {{ form_errors(form) }}
 
-            <button type="submit">
-                Envoyer ma demande
-            </button>
+                <fieldset class="booking-group">
+                    <legend>Votre table</legend>
 
-        {{ form_end(form) }}
-    </main>
+                    <div class="booking-grid">
+
+                        <div class="booking-field">
+                            {{ form_row(form.serviceDay) }}
+                        </div>
+
+                        <div class="booking-field">
+                            {{ form_label(form.reservationTime) }}
+
+                            <div class="booking-time-widget">
+                                {{ form_widget(form.reservationTime) }}
+                            </div>
+
+                            {{ form_errors(form.reservationTime) }}
+                        </div>
+
+                        <div class="booking-field">
+                            {{ form_row(form.partySize) }}
+                        </div>
+
+                        <div class="booking-field">
+                            {{ form_row(form.areaPreference) }}
+                        </div>
+
+                    </div>
+                </fieldset>
+
+                <fieldset class="booking-group">
+                    <legend>Vos coordonnées</legend>
+
+                    <div class="booking-grid">
+
+                        <div class="booking-field">
+                            {{ form_row(form.firstName) }}
+                        </div>
+
+                        <div class="booking-field">
+                            {{ form_row(form.lastName) }}
+                        </div>
+
+                        <div class="booking-field">
+                            {{ form_row(form.email) }}
+                        </div>
+
+                        <div class="booking-field">
+                            {{ form_row(form.phoneNumber) }}
+                        </div>
+
+                    </div>
+                </fieldset>
+
+                <div class="booking-field booking-notes">
+                    {{ form_row(form.specialRequest) }}
+                </div>
+
+                <button
+                    class="booking-submit"
+                    type="submit"
+                >
+                    Envoyer ma demande
+                </button>
+
+            {{ form_end(form) }}
+
+        </section>
+
+        <aside class="reservation-aside">
+
+            <img
+                src="{{ asset('images/chez-aka/facade.webp') }}"
+                alt="Façade du restaurant Chez Aka"
+                width="900"
+                height="1200"
+                loading="lazy"
+            >
+
+            <div class="reservation-aside-content">
+
+                <p class="reservation-eyebrow">
+                    LE RESTAURANT
+                </p>
+
+                <h2>Chez Aka</h2>
+
+                <p>
+                    Un restaurant musical à Bordeaux,
+                    pour partager un repas et profiter
+                    d'une soirée conviviale.
+                </p>
+
+                <p class="reservation-aside-note">
+                    Votre réservation sera effective
+                    après confirmation par notre équipe.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
 {% endblock %}

@@ -1,79 +1,191 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Click & Collect - Chez Aka{% endblock %}
+{% block title %}
+    Click & Collect - Chez Aka
+{% endblock %}
 
 {% block body %}
-    <main>
-        <h1>Click & Collect</h1>
-        <p>
-            <a href="{{ path('app_cart_index') }}">
-                Voir mon panier
-            </a>
-        </p>
-        <p>
-            Commandez vos plats en ligne et récupérez votre commande
-            directement chez Chez Aka.
-        </p>
+<main class="click-collect-page">
 
-        <p>
-            Retrait disponible les jours d'ouverture,
-            entre 20h00 et 22h30.
-        </p>
+    <header class="cc-heading">
 
-        <p>
-            Un compte client sera nécessaire pour passer commande.
-        </p>
+        <div>
+            <p class="cc-eyebrow">À EMPORTER</p>
 
-        {% if products_by_category is empty %}
-            <p>
-                Aucun produit n'est actuellement disponible
-                en Click & Collect.
+            <h1>Click & Collect</h1>
+
+            <p class="cc-description">
+                Commandez vos plats en ligne et récupérez
+                votre commande directement chez Chez Aka.
             </p>
-        {% else %}
+        </div>
+
+        <a
+            href="{{ path('app_cart_index') }}"
+            class="button button-secondary cc-cart-link"
+        >
+            Voir mon panier
+        </a>
+
+    </header>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <section class="cc-intro"
+             aria-label="Informations sur le retrait">
+
+        <div class="cc-intro-image">
+            <img
+                src="{{ asset('images/chez-aka/click-collect.webp') }}"
+                alt="Préparation des plats chez Chez Aka"
+                width="1200"
+                height="801"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="cc-intro-content">
+
+            <p class="cc-eyebrow">
+                RETRAIT AU RESTAURANT
+            </p>
+
+            <h2>Vos plats, à emporter</h2>
+
+            <p>
+                Choisissez vos plats et préparez
+                votre commande en quelques étapes.
+            </p>
+
+            <p class="cc-intro-highlight">
+                Retrait les jours d'ouverture,
+                selon les créneaux disponibles
+                lors de la validation.
+            </p>
+
+            <p class="cc-intro-note">
+                Un compte client est nécessaire
+                pour finaliser la commande.
+            </p>
+
+        </div>
+
+    </section>
+
+    {% if products_by_category is empty %}
+
+        <section class="cc-empty">
+            <h2>Notre sélection arrive bientôt</h2>
+
+            <p>
+                Aucun produit n'est actuellement
+                disponible en Click & Collect.
+            </p>
+
+            <a href="{{ path('app_menu') }}"
+               class="button button-secondary">
+                Découvrir la carte
+            </a>
+        </section>
+
+    {% else %}
+
+        <div class="cc-catalog">
 
             {% for section in products_by_category %}
-                <section>
-                    <h2>
-                        {{ section.category.name }}
-                    </h2>
 
-                    {% for product in section.products %}
-                        <article>
-                            <h3>
-                                {{ product.name }}
-                            </h3>
+                <section class="cc-category"
+                         aria-labelledby="cc-category-{{ section.category.id }}">
 
-                            {% if product.description %}
-                                <p>
-                                    {{ product.description }}
-                                </p>
-                            {% endif %}
+                    <div class="cc-category-heading">
 
-                            <p>
-                                <strong>
-                                    {{ product.price|number_format(2, ',', ' ') }} €
-                                </strong>
-                            </p>
+                        <p class="cc-eyebrow">
+                            À COMMANDER
+                        </p>
 
-                            <form
-                                method="post"
-                                action="{{ path('app_cart_add', { id: product.id }) }}"
-                            >
-                                <input
-                                    type="hidden"
-                                    name="_token"
-                                    value="{{ csrf_token('cart_add_' ~ product.id) }}"
-                                >
+                        <h2 id="cc-category-{{ section.category.id }}">
+                            {{ section.category.name }}
+                        </h2>
 
-                                <button type="submit">
-                                    Ajouter au panier
-                                </button>
-                            </form>
-                        </article>
-                    {% endfor %}
+                    </div>
+
+                    <div class="cc-product-grid">
+
+                        {% for product in section.products %}
+
+                            <article class="cc-product-card">
+
+                                <div class="cc-product-content">
+
+                                    <h3>
+                                        {{ product.name }}
+                                    </h3>
+
+                                    {% if product.description %}
+                                        <p class="cc-product-description">
+                                            {{ product.description }}
+                                        </p>
+                                    {% endif %}
+
+                                </div>
+
+                                <div class="cc-product-footer">
+
+                                    <p class="cc-product-price">
+                                        {{ product.price
+                                            |number_format(2, ',', ' ')
+                                        }} €
+                                    </p>
+
+                                    <form
+                                        method="post"
+                                        action="{{ path(
+                                            'app_cart_add',
+                                            { id: product.id }
+                                        ) }}"
+                                        class="cc-add-form"
+                                    >
+
+                                        <input
+                                            type="hidden"
+                                            name="_token"
+                                            value="{{ csrf_token(
+                                                'cart_add_' ~ product.id
+                                            ) }}"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="cc-add-button"
+                                            aria-label="Ajouter {{ product.name }} au panier"
+                                        >
+                                            Ajouter au panier
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
                 </section>
+
             {% endfor %}
 
-        {% endif %}
-    </main>
+        </div>
+
+    {% endif %}
+
+</main>
 {% endblock %}

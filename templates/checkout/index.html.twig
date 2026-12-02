@@ -1,3 +1,4 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}
@@ -5,68 +6,118 @@
 {% endblock %}
 
 {% block body %}
-    <main>
+<main class="checkout-page">
+
+    <header class="checkout-heading">
+        <p class="checkout-eyebrow">
+            CLICK & COLLECT
+        </p>
+
         <h1>Valider ma commande</h1>
 
-        {% for label, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="alert alert-{{ label }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
+        <p>
+            Choisissez un créneau de retrait avant de passer au paiement.
+        </p>
+    </header>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">
+                {{ message }}
+            </div>
         {% endfor %}
+    {% endfor %}
 
-        <section>
-            <h2>Récapitulatif</h2>
+    <div class="checkout-layout">
 
-            {% for item in cart.items %}
-                <p>
-                    {{ item.product.name }}
-                    × {{ item.quantity }}
-                    —
-                    {{ item.lineTotal
-                        |number_format(2, ',', ' ')
-                    }} €
-                </p>
-            {% endfor %}
+        <section class="checkout-card checkout-form-card">
 
-            <p>
-                <strong>
-                    Total :
-                    {{ cart.totalAmount
-                        |number_format(2, ',', ' ')
-                    }} €
-                </strong>
-            </p>
-        </section>
-
-        <section>
             <h2>Retrait</h2>
 
-            {{ form_start(checkoutForm) }}
+            {{ form_start(checkoutForm, {
+                attr: { class: 'checkout-form' }
+            }) }}
 
-                {{ form_row(
-                    checkoutForm.serviceDay
-                ) }}
+                {{ form_errors(checkoutForm) }}
 
-                {{ form_row(
-                    checkoutForm.pickupTime
-                ) }}
+                <div class="checkout-field">
+                    {{ form_row(checkoutForm.serviceDay) }}
+                </div>
 
-                {{ form_row(
-                    checkoutForm.specialRequest
-                ) }}
+                <div class="checkout-field">
+                    {{ form_label(checkoutForm.pickupTime) }}
 
-                <button type="submit">
+                    <div class="checkout-time-widget">
+                        {{ form_widget(checkoutForm.pickupTime) }}
+                    </div>
+
+                    {{ form_errors(checkoutForm.pickupTime) }}
+                </div>
+
+                <div class="checkout-field">
+                    {{ form_row(checkoutForm.specialRequest) }}
+                </div>
+
+                <button
+                    class="checkout-submit"
+                    type="submit"
+                >
                     Créer ma commande
                 </button>
 
             {{ form_end(checkoutForm) }}
+
+            <p class="checkout-payment-note">
+                Le paiement par carte sera nécessaire
+                pour confirmer définitivement votre commande.
+            </p>
+
         </section>
 
-        <p>
-            Le paiement par carte sera nécessaire
-            pour confirmer définitivement la commande.
-        </p>
-    </main>
+        <aside class="checkout-card checkout-summary"
+               aria-label="Récapitulatif de la commande">
+
+            <h2>Récapitulatif</h2>
+
+            <ul class="checkout-summary-list">
+                {% for item in cart.items %}
+                    <li>
+                        <div>
+                            <strong>
+                                {{ item.product.name }}
+                            </strong>
+
+                            <span class="checkout-item-quantity">
+                                {{ item.quantity }}
+                                ×
+                                {{ item.product.price
+                                    |number_format(2, ',', ' ')
+                                }} €
+                            </span>
+                        </div>
+
+                        <span class="checkout-line-total">
+                            {{ item.lineTotal
+                                |number_format(2, ',', ' ')
+                            }} €
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="checkout-total">
+                <strong>Total</strong>
+
+                <strong>
+                    {{ cart.totalAmount
+                        |number_format(2, ',', ' ')
+                    }} €
+                </strong>
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
 {% endblock %}

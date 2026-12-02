@@ -1232,3 +1232,867 @@ main.legal-page {
         line-height: 1.75;
     }
 }
+
+
+/* =========================================================
+   CHEZ AKA - RESERVATION
+   ========================================================= */
+
+main.reservation-page {
+    max-width: 1080px;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    overflow: visible;
+}
+
+/* En-tête */
+
+.reservation-heading {
+    margin-bottom: 2rem;
+}
+
+.reservation-eyebrow {
+    margin-bottom: 0.65rem;
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.reservation-heading h1 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.reservation-heading > p:last-child {
+    max-width: 640px;
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+/* Disposition générale */
+
+.reservation-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.reservation-card,
+.reservation-aside {
+    min-width: 0;
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.reservation-card {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+/* Groupes de champs */
+
+.reservation-page .booking-group {
+    min-width: 0;
+    margin: 0 0 2rem;
+    padding: 0;
+    border: 0;
+}
+
+.reservation-page .booking-group legend {
+    margin-bottom: 1.25rem;
+    padding: 0 0 0.65rem;
+    width: 100%;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-accent);
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.reservation-page .booking-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.reservation-page .booking-field {
+    min-width: 0;
+}
+
+.reservation-page .booking-field > div {
+    margin-bottom: 0;
+}
+
+.reservation-page .booking-field label {
+    margin-bottom: 0.45rem;
+    color: var(--color-text);
+    font-size: 0.9rem;
+}
+
+.reservation-page .booking-field input,
+.reservation-page .booking-field select,
+.reservation-page .booking-field textarea {
+    min-height: 48px;
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+/* Heure et minutes sur une seule ligne */
+
+.reservation-page .booking-time-widget,
+.reservation-page .booking-time-widget > div {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+.reservation-page .booking-time-widget select {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+}
+
+/* Demande spéciale et bouton */
+
+.reservation-page .booking-notes {
+    margin-bottom: 1.5rem;
+}
+
+.reservation-page .booking-notes textarea {
+    min-height: 100px;
+}
+
+.reservation-page .booking-submit {
+    width: 100%;
+    min-height: 50px;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+/* Carte du restaurant */
+
+.reservation-aside img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.reservation-aside-content {
+    padding: 1.5rem;
+}
+
+.reservation-aside-content h2 {
+    margin: 0 0 1rem;
+    font-size: 1.6rem;
+}
+
+.reservation-aside-content > p {
+    line-height: 1.75;
+}
+
+.reservation-aside-note {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.9rem;
+}
+
+/* Tablette et ordinateur */
+
+@media (min-width: 700px) {
+    .reservation-page .booking-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+}
+
+@media (min-width: 950px) {
+    .reservation-layout {
+        grid-template-columns:
+            minmax(0, 1.6fr)
+            minmax(0, 0.8fr);
+    }
+
+    .reservation-aside img {
+        height: 300px;
+    }
+}
+
+
+/* =========================================================
+   CHEZ AKA - VALIDATION CLICK & COLLECT
+   ========================================================= */
+
+main.checkout-page {
+    max-width: 1080px;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    overflow: visible;
+}
+
+.checkout-heading {
+    margin-bottom: 2rem;
+}
+
+.checkout-eyebrow {
+    margin-bottom: 0.65rem;
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.checkout-heading h1 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.checkout-heading > p:last-child {
+    max-width: 650px;
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+/* Cartes et disposition */
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.checkout-card {
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.checkout-card h2 {
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-accent);
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+}
+
+/* Formulaire */
+
+.checkout-form {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.checkout-field {
+    min-width: 0;
+}
+
+.checkout-field > div {
+    margin-bottom: 0;
+}
+
+.checkout-field label {
+    margin-bottom: 0.45rem;
+    font-size: 0.9rem;
+}
+
+.checkout-field input,
+.checkout-field select,
+.checkout-field textarea {
+    min-height: 48px;
+    background: var(--color-surface);
+    border-color: var(--color-border);
+}
+
+.checkout-field textarea {
+    min-height: 110px;
+}
+
+/* Heure et minutes */
+
+.checkout-time-widget,
+.checkout-time-widget > div {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+.checkout-time-widget select {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+    max-width: 140px;
+}
+
+/* Bouton et information */
+
+.checkout-submit {
+    width: 100%;
+    min-height: 50px;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.checkout-payment-note {
+    margin: 1.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* Récapitulatif */
+
+.checkout-summary-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.checkout-summary-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.checkout-summary-list li > div {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.checkout-summary-list strong {
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.checkout-item-quantity {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.checkout-line-total {
+    flex-shrink: 0;
+    color: var(--color-text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.checkout-total strong:last-child {
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Ordinateur */
+
+@media (min-width: 850px) {
+    .checkout-layout {
+        grid-template-columns:
+            minmax(0, 1.5fr)
+            minmax(0, 1fr);
+    }
+}
+
+
+
+/* =========================================================
+   CHEZ AKA - PAGE PANIER
+   ========================================================= */
+
+main.cart-page {
+    max-width: 1150px;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    overflow: visible;
+}
+
+.cart-heading {
+    margin-bottom: 2rem;
+}
+
+.cart-eyebrow {
+    margin-bottom: 0.65rem;
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.cart-heading h1 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.cart-heading > p:last-child {
+    color: var(--color-text-muted);
+}
+
+/* Disposition générale */
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.cart-card {
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-soft);
+}
+
+.cart-card h2 {
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-accent);
+    font-size: 1.4rem;
+}
+
+/* Articles */
+
+.cart-product-list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cart-product {
+    min-width: 0;
+    padding: 1.25rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.cart-product-info h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+}
+
+.cart-product-info p {
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.cart-product-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1.25rem;
+}
+
+.cart-quantity-form {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.cart-quantity-form label {
+    font-size: 0.85rem;
+}
+
+.cart-quantity-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.cart-quantity-actions input {
+    width: 75px !important;
+    min-width: 65px;
+    min-height: 46px;
+    background: var(--color-bg-soft);
+}
+
+.cart-quantity-actions button {
+    min-height: 46px;
+}
+
+.cart-product-total {
+    display: grid;
+    gap: 0.3rem;
+}
+
+.cart-product-total span {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.cart-product-total strong {
+    color: var(--color-accent);
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+
+.cart-remove-form {
+    margin: 0;
+}
+
+.cart-remove-button,
+.cart-clear-button {
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-muted);
+}
+
+.cart-remove-button:hover,
+.cart-clear-button:hover {
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.cart-continue {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-weight: 700;
+}
+
+/* Récapitulatif */
+
+.cart-summary-line,
+.cart-summary-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.cart-summary-line {
+    color: var(--color-text-muted);
+}
+
+.cart-summary-total {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 1.2rem;
+}
+
+.cart-summary-total strong:last-child {
+    color: var(--color-accent);
+}
+
+.cart-checkout-button {
+    display: flex;
+    width: 100%;
+    margin-top: 1.75rem;
+}
+
+.cart-clear-form {
+    margin: 1rem 0 0;
+}
+
+.cart-clear-button {
+    width: 100%;
+}
+
+/* Panier vide */
+
+.cart-empty {
+    max-width: 650px;
+}
+
+.cart-empty p {
+    margin-bottom: 1.5rem;
+}
+
+/* Ordinateur */
+
+@media (min-width: 850px) {
+    .cart-layout {
+        grid-template-columns:
+            minmax(0, 1.7fr)
+            minmax(280px, 0.8fr);
+    }
+}
+
+
+
+/* =========================================================
+   CHEZ AKA - CATALOGUE CLICK & COLLECT
+   ========================================================= */
+
+main.click-collect-page {
+    max-width: 1150px;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    overflow: visible;
+}
+
+/* En-tête */
+
+.cc-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.cc-eyebrow {
+    margin: 0 0 0.65rem;
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.cc-heading h1 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+.cc-description {
+    max-width: 680px;
+    margin: 0;
+    color: var(--color-text-muted);
+    line-height: 1.75;
+}
+
+.cc-cart-link {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Présentation du service */
+
+.cc-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+
+    overflow: hidden;
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.cc-intro-image {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.cc-intro-image img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.cc-intro-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.cc-intro-content h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.cc-intro-content > p:not(.cc-eyebrow) {
+    line-height: 1.75;
+}
+
+.cc-intro-highlight {
+    margin-top: 0.5rem;
+    color: var(--color-text) !important;
+    font-weight: 700;
+}
+
+.cc-intro-note {
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* Catégories */
+
+.cc-category {
+    margin-bottom: 3rem;
+}
+
+.cc-category-heading {
+    margin-bottom: 1.5rem;
+}
+
+.cc-category-heading h2 {
+    margin: 0;
+    padding-bottom: 0.85rem;
+
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* Grille des produits */
+
+.cc-product-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+/* Cartes des produits */
+
+.cc-product-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.75rem;
+
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.cc-product-card:hover {
+    background: var(--color-surface);
+    border-color: rgba(215, 173, 103, 0.55);
+}
+
+.cc-product-content h3 {
+    margin: 0 0 0.75rem;
+    color: var(--color-text);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    line-height: 1.35;
+}
+
+.cc-product-description {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Prix et bouton */
+
+.cc-product-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cc-product-price {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.cc-add-form {
+    margin: 0;
+}
+
+.cc-add-button {
+    min-height: 46px;
+    padding: 0.7rem 1.15rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+/* Catalogue vide */
+
+.cc-empty {
+    max-width: 700px;
+    padding: clamp(1.5rem, 4vw, 3rem);
+
+    background: var(--color-bg-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.cc-empty h2 {
+    margin-top: 0;
+}
+
+.cc-empty p {
+    margin-bottom: 1.5rem;
+}
+
+/* Tablette et ordinateur */
+
+@media (min-width: 700px) {
+    .cc-product-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+}
+
+@media (min-width: 850px) {
+    .cc-heading {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .cc-intro {
+        grid-template-columns:
+            minmax(0, 0.9fr)
+            minmax(0, 1.1fr);
+    }
+
+    .cc-intro-image img {
+        height: 100%;
+        min-height: 250px;
+    }
+}
+
+/* Petits écrans */
+
+@media (max-width: 480px) {
+    .cc-cart-link {
+        width: 100%;
+    }
+
+    .cc-product-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cc-add-form,
+    .cc-add-button {
+        width: 100%;
+    }
+}
