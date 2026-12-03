@@ -29,4 +29,4 @@ security:
                 # target: app_any_route
 
     access_control:
-        # Les restrictions d'accès seront ajoutées plus tard.
+        - { path: '^/admin(?:/|$)', roles: ROLE_ADMIN }
