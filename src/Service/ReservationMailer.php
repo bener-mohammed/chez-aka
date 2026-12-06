@@ -6,6 +6,7 @@ use App\Entity\Reservation;
 use Psr\Log\LoggerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Mailer\Exception\UnexpectedResponseException;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 
@@ -127,12 +128,55 @@ final class ReservationMailer
                     'code' => $current->getCode(),
                 ];
 
-                if (preg_match(
-                    '/got code\s+"?([245]\d{2})/i',
-                    $current->getMessage(),
-                    $matches
-                )) {
-                    $error['smtp_code'] = $matches[1];
+                if ($current instanceof UnexpectedResponseException) {
+                    $message = $current->getMessage();
+
+                    if (preg_match(
+                        '/got code\s+"?([245]\d{2})/i',
+                        $message,
+                        $matches
+                    )) {
+                        $error['smtp_code'] = $matches[1];
+                    }
+
+                    if (preg_match(
+                        '/Expected response code "([0-9\/]+)"/i',
+                        $message,
+                        $matches
+                    )) {
+                        $error['smtp_expected_code'] = $matches[1];
+                    }
+
+                    if (preg_match(
+                        '/with message "(.*)"\.\s*$/s',
+                        $message,
+                        $matches
+                    )) {
+                        $response = $matches[1];
+
+                        if (preg_match(
+                            '/[45]\d{2}[ -]+([45]\.\d{1,3}\.\d{1,3})\b/',
+                            $response,
+                            $status
+                        )) {
+                            $error['smtp_enhanced_code'] = $status[1];
+                        }
+
+                        preg_match_all(
+                            '/\b(spam|blocked|policy|quota|rate limit|too many|reputation|blacklisted|authentication|relay|recipient|sender|denied|rejected|invalid|mailbox|content|not allowed)\b/i',
+                            $response,
+                            $keywords
+                        );
+
+                        $error['smtp_indicators'] = array_values(
+                            array_unique(
+                                array_map(
+                                    'strtolower',
+                                    $keywords[0]
+                                )
+                            )
+                        );
+                    }
                 }
 
                 $errors[] = $error;
