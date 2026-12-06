@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Entity\CustomerOrder;
+use Psr\Log\LoggerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\MailerInterface;
@@ -14,7 +15,10 @@ final class OrderMailer
         private MailerInterface $mailer,
 
         #[Autowire('%env(MAILER_FROM)%')]
-        private string $fromEmail
+        private string $fromEmail,
+
+        #[Autowire(service: 'monolog.logger.mail_delivery')]
+        private LoggerInterface $logger
     ) {
     }
 
@@ -24,6 +28,13 @@ final class OrderMailer
         $user = $customerOrder->getUser();
 
         if ($user === null) {
+            $this->logger->warning(
+                'Email sending skipped: missing customer.',
+                [
+                    'notification' => 'order_confirmed',
+                ]
+            );
+
             return;
         }
 
@@ -43,7 +54,10 @@ final class OrderMailer
                 'order' => $customerOrder,
             ]);
 
-        $this->mailer->send($email);
+        $this->send(
+            $email,
+            'order_confirmed'
+        );
     }
 
     public function sendReady(
@@ -52,6 +66,13 @@ final class OrderMailer
         $user = $customerOrder->getUser();
 
         if ($user === null) {
+            $this->logger->warning(
+                'Email sending skipped: missing customer.',
+                [
+                    'notification' => 'order_ready',
+                ]
+            );
+
             return;
         }
 
@@ -71,6 +92,63 @@ final class OrderMailer
                 'order' => $customerOrder,
             ]);
 
-        $this->mailer->send($email);
+        $this->send(
+            $email,
+            'order_ready'
+        );
+    }
+
+    private function send(
+        TemplatedEmail $email,
+        string $notification
+    ): void {
+        $this->logger->info(
+            'Email sending started.',
+            [
+                'notification' => $notification,
+            ]
+        );
+
+        try {
+            $this->mailer->send($email);
+
+            $this->logger->info(
+                'Mailer completed without exception.',
+                [
+                    'notification' => $notification,
+                ]
+            );
+        } catch (\Throwable $exception) {
+            $errors = [];
+            $current = $exception;
+
+            do {
+                $error = [
+                    'type' => $current::class,
+                    'code' => $current->getCode(),
+                ];
+
+                if (preg_match(
+                    '/got code\s+"?([245]\d{2})/i',
+                    $current->getMessage(),
+                    $matches
+                )) {
+                    $error['smtp_code'] = $matches[1];
+                }
+
+                $errors[] = $error;
+                $current = $current->getPrevious();
+            } while ($current !== null);
+
+            $this->logger->error(
+                'Email sending failed.',
+                [
+                    'notification' => $notification,
+                    'errors' => $errors,
+                ]
+            );
+
+            throw $exception;
+        }
     }
 }

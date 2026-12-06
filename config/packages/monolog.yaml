@@ -1,6 +1,7 @@
 monolog:
-    channels: # To see all channels, run bin/console debug:autowiring logger
-        - deprecation # Deprecations are logged in the dedicated "deprecation" channel when it exists
+    channels:
+        - deprecation
+        - mail_delivery
 
 when@dev:
     monolog:
@@ -9,7 +10,14 @@ when@dev:
                 type: stream
                 path: "%kernel.logs_dir%/%kernel.environment%.log"
                 level: debug
-                channels: ["!event"]
+                channels: ["!event", "!mail_delivery"]
+
+            mail_delivery:
+                type: stream
+                path: "%kernel.logs_dir%/mail_delivery.log"
+                level: info
+                channels: ["mail_delivery"]
+
             console:
                 type: console
                 process_psr_3_messages: false
@@ -24,6 +32,7 @@ when@test:
                 handler: nested
                 excluded_http_codes: [404, 405]
                 channels: ["!event"]
+
             nested:
                 type: stream
                 path: "%kernel.logs_dir%/%kernel.environment%.log"
@@ -37,17 +46,27 @@ when@prod:
                 action_level: error
                 handler: nested
                 excluded_http_codes: [404, 405]
-                channels: ["!deprecation"]
-                buffer_size: 50 # How many messages should be saved? Prevent memory leaks
+                channels: ["!deprecation", "!mail_delivery"]
+                buffer_size: 50
+
             nested:
                 type: stream
                 path: php://stderr
                 level: debug
                 formatter: monolog.formatter.json
+
+            mail_delivery:
+                type: rotating_file
+                path: "%kernel.logs_dir%/mail_delivery.log"
+                level: info
+                max_files: 14
+                channels: ["mail_delivery"]
+
             console:
                 type: console
                 process_psr_3_messages: false
                 channels: ["!event", "!doctrine"]
+
             deprecation:
                 type: stream
                 channels: [deprecation]

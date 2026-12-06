@@ -3,6 +3,7 @@
 namespace App\Service;
 
 use App\Entity\Reservation;
+use Psr\Log\LoggerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Mailer\MailerInterface;
@@ -14,7 +15,10 @@ final class ReservationMailer
         private MailerInterface $mailer,
 
         #[Autowire('%env(MAILER_FROM)%')]
-        private string $fromEmail
+        private string $fromEmail,
+
+        #[Autowire(service: 'monolog.logger.mail_delivery')]
+        private LoggerInterface $logger
     ) {
     }
 
@@ -37,7 +41,10 @@ final class ReservationMailer
                 'reservation' => $reservation,
             ]);
 
-        $this->mailer->send($email);
+        $this->send(
+            $email,
+            'reservation_received'
+        );
     }
 
     public function sendConfirmed(
@@ -59,7 +66,10 @@ final class ReservationMailer
                 'reservation' => $reservation,
             ]);
 
-        $this->mailer->send($email);
+        $this->send(
+            $email,
+            'reservation_confirmed'
+        );
     }
 
     public function sendRefused(
@@ -81,6 +91,63 @@ final class ReservationMailer
                 'reservation' => $reservation,
             ]);
 
-        $this->mailer->send($email);
+        $this->send(
+            $email,
+            'reservation_refused'
+        );
+    }
+
+    private function send(
+        TemplatedEmail $email,
+        string $notification
+    ): void {
+        $this->logger->info(
+            'Email sending started.',
+            [
+                'notification' => $notification,
+            ]
+        );
+
+        try {
+            $this->mailer->send($email);
+
+            $this->logger->info(
+                'Mailer completed without exception.',
+                [
+                    'notification' => $notification,
+                ]
+            );
+        } catch (\Throwable $exception) {
+            $errors = [];
+            $current = $exception;
+
+            do {
+                $error = [
+                    'type' => $current::class,
+                    'code' => $current->getCode(),
+                ];
+
+                if (preg_match(
+                    '/got code\s+"?([245]\d{2})/i',
+                    $current->getMessage(),
+                    $matches
+                )) {
+                    $error['smtp_code'] = $matches[1];
+                }
+
+                $errors[] = $error;
+                $current = $current->getPrevious();
+            } while ($current !== null);
+
+            $this->logger->error(
+                'Email sending failed.',
+                [
+                    'notification' => $notification,
+                    'errors' => $errors,
+                ]
+            );
+
+            throw $exception;
+        }
     }
 }
