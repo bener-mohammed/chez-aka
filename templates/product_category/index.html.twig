@@ -1,39 +1,112 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}ProductCategory index{% endblock %}
+{% block title %}Catégories - Administration Chez Aka{% endblock %}
 
-{% block body %}
-    <h1>ProductCategory index</h1>
+{% block admin_title %}Catégories de produits{% endblock %}
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Name</th>
-                <th>DisplayOrder</th>
-                <th>IsActive</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for product_category in product_categories %}
-            <tr>
-                <td>{{ product_category.id }}</td>
-                <td>{{ product_category.name }}</td>
-                <td>{{ product_category.displayOrder }}</td>
-                <td>{{ product_category.isActive ? 'Yes' : 'No' }}</td>
-                <td>
-                    <a href="{{ path('app_product_category_show', {'id': product_category.id}) }}">show</a>
-                    <a href="{{ path('app_product_category_edit', {'id': product_category.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="5">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+{% block admin_content %}
 
-    <a href="{{ path('app_product_category_new') }}">Create new</a>
+    <div class="aka-admin-section-heading">
+
+        <h2>Liste des catégories</h2>
+
+        <a
+            href="{{ path('app_product_category_new') }}"
+            class="aka-admin-button"
+        >
+            Ajouter une catégorie
+        </a>
+
+    </div>
+
+    {% if product_categories is empty %}
+
+        <div class="aka-admin-empty">
+            Aucune catégorie pour le moment.
+        </div>
+
+    {% else %}
+
+        <div class="aka-admin-table-wrapper">
+
+            <table
+                class="aka-admin-table aka-admin-responsive-table"
+                aria-label="Liste des catégories"
+                role="table"
+            >
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">Identifiant</th>
+                        <th scope="col" role="columnheader">Nom</th>
+                        <th scope="col" role="columnheader">Ordre d'affichage</th>
+                        <th scope="col" role="columnheader">Statut</th>
+                        <th scope="col" role="columnheader">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody role="rowgroup">
+
+                    {% for category in product_categories %}
+
+                        <tr role="row">
+
+                            <td data-label="Identifiant" role="cell">
+                                <div>{{ category.id }}</div>
+                            </td>
+
+                            <td data-label="Nom" role="cell">
+                                <div>
+                                    <strong>{{ category.name }}</strong>
+                                </div>
+                            </td>
+
+                            <td data-label="Ordre d'affichage" role="cell">
+                                <div>{{ category.displayOrder }}</div>
+                            </td>
+
+                            <td data-label="Statut" role="cell">
+                                <div>
+                                    <span class="aka-admin-status aka-admin-status--{{ category.isActive ? 'confirmed' : 'collected' }}">
+                                        {{ category.isActive ? 'Active' : 'Inactive' }}
+                                    </span>
+                                </div>
+                            </td>
+
+                            <td data-label="Actions" role="cell">
+
+                                <div class="aka-admin-row-actions">
+
+                                    <a
+                                        href="{{ path('app_product_category_show', {
+                                            id: category.id
+                                        }) }}"
+                                        class="aka-admin-button aka-admin-button--outline"
+                                    >
+                                        Voir
+                                    </a>
+
+                                    <a
+                                        href="{{ path('app_product_category_edit', {
+                                            id: category.id
+                                        }) }}"
+                                        class="aka-admin-button"
+                                    >
+                                        Modifier
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    {% endif %}
+
 {% endblock %}

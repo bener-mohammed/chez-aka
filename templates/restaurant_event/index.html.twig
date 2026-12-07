@@ -1,94 +1,124 @@
-{% extends 'base.html.twig' %}
 
-{% block title %}
-    Événements - Administration Chez Aka
-{% endblock %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block body %}
-    <main>
-        <h1>Événements spéciaux</h1>
+{% block title %}Événements - Administration Chez Aka{% endblock %}
 
-        {% for label, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="alert alert-{{ label }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endfor %}
+{% block admin_title %}Événements spéciaux{% endblock %}
 
-        <p>
-            <a href="{{ path('app_restaurant_event_new') }}">
-                Ajouter un événement
-            </a>
-        </p>
+{% block admin_content %}
 
-        {% if restaurant_events is empty %}
-            <p>
-                Aucun événement enregistré.
-            </p>
-        {% else %}
-            <table>
-                <thead>
-                    <tr>
-                        <th>Titre</th>
-                        <th>Jour</th>
-                        <th>Début</th>
-                        <th>Fin</th>
-                        <th>Publié</th>
-                        <th>Actions</th>
+    <div class="aka-admin-section-heading">
+
+        <h2>Liste des événements</h2>
+
+        <a
+            href="{{ path('app_restaurant_event_new') }}"
+            class="aka-admin-button"
+        >
+            Ajouter un événement
+        </a>
+
+    </div>
+
+    {% if restaurant_events is empty %}
+
+        <div class="aka-admin-empty">
+            Aucun événement enregistré.
+        </div>
+
+    {% else %}
+
+        <div class="aka-admin-table-wrapper">
+
+            <table
+                class="aka-admin-table aka-admin-responsive-table"
+                aria-label="Liste des événements"
+                role="table"
+            >
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">Événement</th>
+                        <th scope="col" role="columnheader">Jour de service</th>
+                        <th scope="col" role="columnheader">Début</th>
+                        <th scope="col" role="columnheader">Fin</th>
+                        <th scope="col" role="columnheader">Publication</th>
+                        <th scope="col" role="columnheader">Actions</th>
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody role="rowgroup">
+
                     {% for event in restaurant_events %}
-                        <tr>
-                            <td>
-                                {{ event.title }}
+
+                        <tr role="row">
+
+                            <td data-label="Événement" role="cell">
+                                <div>
+                                    <strong>{{ event.title }}</strong>
+                                </div>
                             </td>
 
-                            <td>
-                                {{ event.serviceDay.serviceDate|date('d/m/Y') }}
+                            <td data-label="Jour de service" role="cell">
+                                <div>
+                                    {{ event.serviceDay ? event.serviceDay.serviceDate|date('d/m/Y') : '—' }}
+                                </div>
                             </td>
 
-                            <td>
-                                {{ event.startDatetime|date('d/m/Y H:i') }}
+                            <td data-label="Début" role="cell">
+                                <div>
+                                    {{ event.startDatetime ? event.startDatetime|date('d/m/Y à H:i') : '—' }}
+                                </div>
                             </td>
 
-                            <td>
-                                {% if event.endDatetime %}
-                                    {{ event.endDatetime|date('d/m/Y H:i') }}
-                                {% else %}
-                                    —
-                                {% endif %}
+                            <td data-label="Fin" role="cell">
+                                <div>
+                                    {{ event.endDatetime ? event.endDatetime|date('d/m/Y à H:i') : '—' }}
+                                </div>
                             </td>
 
-                            <td>
-                                {% if event.isPublished %}
-                                    Oui
-                                {% else %}
-                                    Non
-                                {% endif %}
+                            <td data-label="Publication" role="cell">
+                                <div>
+                                    <span class="aka-admin-status aka-admin-status--{{ event.isPublished ? 'confirmed' : 'pending' }}">
+                                        {{ event.isPublished ? 'Publié' : 'Non publié' }}
+                                    </span>
+                                </div>
                             </td>
 
-                            <td>
-                                <a href="{{ path(
-                                    'app_restaurant_event_show',
-                                    { id: event.id }
-                                ) }}">
-                                    Voir
-                                </a>
+                            <td data-label="Actions" role="cell">
 
-                                <a href="{{ path(
-                                    'app_restaurant_event_edit',
-                                    { id: event.id }
-                                ) }}">
-                                    Modifier
-                                </a>
+                                <div class="aka-admin-row-actions">
+
+                                    <a
+                                        href="{{ path('app_restaurant_event_show', {
+                                            id: event.id
+                                        }) }}"
+                                        class="aka-admin-button aka-admin-button--outline"
+                                    >
+                                        Voir
+                                    </a>
+
+                                    <a
+                                        href="{{ path('app_restaurant_event_edit', {
+                                            id: event.id
+                                        }) }}"
+                                        class="aka-admin-button"
+                                    >
+                                        Modifier
+                                    </a>
+
+                                </div>
+
                             </td>
+
                         </tr>
+
                     {% endfor %}
+
                 </tbody>
             </table>
-        {% endif %}
-    </main>
+
+        </div>
+
+    {% endif %}
+
 {% endblock %}

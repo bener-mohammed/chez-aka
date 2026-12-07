@@ -1,51 +1,168 @@
-{% extends 'base.html.twig' %}
 
-{% block title %}ServiceDay index{% endblock %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block body %}
-    <h1>ServiceDay index</h1>
+{% block title %}Jours de service - Administration Chez Aka{% endblock %}
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>ServiceDate</th>
-                <th>IsOpen</th>
-                <th>IndoorCapacity</th>
-                <th>TerraceCapacity</th>
-                <th>MaxOnlinePartySize</th>
-                <th>ClickCollectEnabled</th>
-                <th>ClickCollectOrderLimit</th>
-                <th>CreatedAt</th>
-                <th>UpdatedAt</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for service_day in service_days %}
-            <tr>
-                <td>{{ service_day.id }}</td>
-                <td>{{ service_day.serviceDate ? service_day.serviceDate|date('Y-m-d') : '' }}</td>
-                <td>{{ service_day.isOpen ? 'Yes' : 'No' }}</td>
-                <td>{{ service_day.indoorCapacity }}</td>
-                <td>{{ service_day.terraceCapacity }}</td>
-                <td>{{ service_day.maxOnlinePartySize }}</td>
-                <td>{{ service_day.clickCollectEnabled ? 'Yes' : 'No' }}</td>
-                <td>{{ service_day.clickCollectOrderLimit }}</td>
-                <td>{{ service_day.createdAt ? service_day.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ service_day.updatedAt ? service_day.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>
-                    <a href="{{ path('app_service_day_show', {'id': service_day.id}) }}">show</a>
-                    <a href="{{ path('app_service_day_edit', {'id': service_day.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="11">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
+{% block admin_title %}Jours de service{% endblock %}
 
-    <a href="{{ path('app_service_day_new') }}">Create new</a>
+{% block admin_content %}
+
+    <div class="aka-admin-section-heading">
+
+        <h2>Planning des services</h2>
+
+        <a
+            href="{{ path('app_service_day_new') }}"
+            class="aka-admin-button"
+        >
+            Ajouter un jour de service
+        </a>
+
+    </div>
+
+    {% if service_days is empty %}
+
+        <div class="aka-admin-empty">
+            Aucun jour de service enregistré.
+        </div>
+
+    {% else %}
+
+        <div class="aka-admin-table-wrapper">
+
+            <table
+                class="aka-admin-table aka-admin-responsive-table"
+                aria-label="Planning des jours de service"
+                role="table"
+            >
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">Date</th>
+                        <th scope="col" role="columnheader">Ouverture</th>
+                        <th scope="col" role="columnheader">Capacité</th>
+                        <th scope="col" role="columnheader">Réservation en ligne</th>
+                        <th scope="col" role="columnheader">Click & Collect</th>
+                        <th scope="col" role="columnheader">Historique</th>
+                        <th scope="col" role="columnheader">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody role="rowgroup">
+
+                    {% for service_day in service_days %}
+
+                        <tr role="row">
+
+                            <td data-label="Date" role="cell">
+                                <div>
+
+                                    <strong>
+                                        {{ service_day.serviceDate ? service_day.serviceDate|date('d/m/Y') : '—' }}
+                                    </strong>
+
+                                    <span class="aka-admin-muted">
+                                        Service n°{{ service_day.id }}
+                                    </span>
+
+                                </div>
+                            </td>
+
+                            <td data-label="Ouverture" role="cell">
+                                <div>
+                                    <span class="aka-admin-status aka-admin-status--{{ service_day.isOpen ? 'confirmed' : 'refused' }}">
+                                        {{ service_day.isOpen ? 'Ouvert' : 'Fermé' }}
+                                    </span>
+                                </div>
+                            </td>
+
+                            <td data-label="Capacité" role="cell">
+                                <div>
+
+                                    <strong>
+                                        Intérieur : {{ service_day.indoorCapacity }}
+                                    </strong>
+
+                                    <span class="aka-admin-muted">
+                                        Terrasse : {{ service_day.terraceCapacity }}
+                                    </span>
+
+                                </div>
+                            </td>
+
+                            <td data-label="Réservation en ligne" role="cell">
+                                <div>
+                                    {{ service_day.maxOnlinePartySize }}
+                                    personne(s) maximum par réservation
+                                </div>
+                            </td>
+
+                            <td data-label="Click & Collect" role="cell">
+                                <div>
+
+                                    <span class="aka-admin-status aka-admin-status--{{ service_day.clickCollectEnabled ? 'confirmed' : 'collected' }}">
+                                        {{ service_day.clickCollectEnabled ? 'Activé' : 'Désactivé' }}
+                                    </span>
+
+                                    <span class="aka-admin-muted">
+                                        Limite :
+                                        {{ service_day.clickCollectOrderLimit ?? '—' }}
+                                        commande(s)
+                                    </span>
+
+                                </div>
+                            </td>
+
+                            <td data-label="Historique" role="cell">
+                                <div>
+
+                                    <span class="aka-admin-muted">
+                                        Créé :
+                                        {{ service_day.createdAt ? service_day.createdAt|date('d/m/Y H:i') : '—' }}
+                                    </span>
+
+                                    <span class="aka-admin-muted">
+                                        Modifié :
+                                        {{ service_day.updatedAt ? service_day.updatedAt|date('d/m/Y H:i') : '—' }}
+                                    </span>
+
+                                </div>
+                            </td>
+
+                            <td data-label="Actions" role="cell">
+
+                                <div class="aka-admin-row-actions">
+
+                                    <a
+                                        href="{{ path('app_service_day_show', {
+                                            id: service_day.id
+                                        }) }}"
+                                        class="aka-admin-button aka-admin-button--outline"
+                                    >
+                                        Voir
+                                    </a>
+
+                                    <a
+                                        href="{{ path('app_service_day_edit', {
+                                            id: service_day.id
+                                        }) }}"
+                                        class="aka-admin-button"
+                                    >
+                                        Modifier
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+    {% endif %}
+
 {% endblock %}

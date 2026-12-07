@@ -1,95 +1,131 @@
-{% extends 'base.html.twig' %}
+
+{% extends 'admin/layout.html.twig' %}
 
 {% block title %}Produits - Administration Chez Aka{% endblock %}
 
-{% block body %}
-    <main>
-        <h1>Produits</h1>
+{% block admin_title %}Produits{% endblock %}
 
-        {% for label, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="alert alert-{{ label }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endfor %}
+{% block admin_content %}
 
-        <p>
-            <a href="{{ path('app_product_new') }}">
-                Ajouter un produit
-            </a>
-        </p>
+    <div class="aka-admin-section-heading">
+        <h2>Liste des produits</h2>
 
-        {% if products is empty %}
-            <p>Aucun produit pour le moment.</p>
-        {% else %}
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nom</th>
-                        <th>Catégorie</th>
-                        <th>Prix</th>
-                        <th>Disponible</th>
-                        <th>Click & Collect</th>
-                        <th>Ordre</th>
-                        <th>Actions</th>
+        <a
+            href="{{ path('app_product_new') }}"
+            class="aka-admin-button"
+        >
+            Ajouter un produit
+        </a>
+    </div>
+
+    <p class="aka-admin-muted">
+        {{ products|length }} produit(s)
+    </p>
+
+    {% if products is empty %}
+
+        <div class="aka-admin-empty">
+            Aucun produit pour le moment.
+        </div>
+
+    {% else %}
+
+        <div class="aka-admin-table-wrapper">
+            <table
+                class="aka-admin-table aka-admin-responsive-table"
+                aria-label="Liste des produits"
+                role="table"
+            >
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th scope="col" role="columnheader">Nom</th>
+                        <th scope="col" role="columnheader">Catégorie</th>
+                        <th scope="col" role="columnheader">Prix</th>
+                        <th scope="col" role="columnheader">Disponibilité</th>
+                        <th scope="col" role="columnheader">Click & Collect</th>
+                        <th scope="col" role="columnheader">Ordre</th>
+                        <th scope="col" role="columnheader">Actions</th>
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody role="rowgroup">
+
                     {% for product in products %}
-                        <tr>
-                            <td>
-                                {{ product.name }}
+
+                        <tr role="row">
+
+                            <td data-label="Nom" role="cell">
+                                <div>
+                                    <strong>{{ product.name }}</strong>
+                                </div>
                             </td>
 
-                            <td>
-                                {{ product.category.name }}
+                            <td data-label="Catégorie" role="cell">
+                                <div>
+                                    {{ product.category ? product.category.name : '—' }}
+                                </div>
                             </td>
 
-                            <td>
-                                {{ product.price|number_format(2, ',', ' ') }} €
+                            <td data-label="Prix" role="cell">
+                                <div class="aka-admin-price">
+                                    {{ product.price|number_format(2, ',', ' ') }} €
+                                </div>
                             </td>
 
-                            <td>
-                                {% if product.isAvailable %}
-                                    Oui
-                                {% else %}
-                                    Non
-                                {% endif %}
+                            <td data-label="Disponibilité" role="cell">
+                                <div>
+                                    <span class="aka-admin-status aka-admin-status--{{ product.isAvailable ? 'confirmed' : 'refused' }}">
+                                        {{ product.isAvailable ? 'Disponible' : 'Indisponible' }}
+                                    </span>
+                                </div>
                             </td>
 
-                            <td>
-                                {% if product.isClickCollect %}
-                                    Oui
-                                {% else %}
-                                    Non
-                                {% endif %}
+                            <td data-label="Click & Collect" role="cell">
+                                <div>
+                                    <span class="aka-admin-status aka-admin-status--{{ product.isClickCollect ? 'confirmed' : 'collected' }}">
+                                        {{ product.isClickCollect ? 'Oui' : 'Non' }}
+                                    </span>
+                                </div>
                             </td>
 
-                            <td>
-                                {{ product.displayOrder }}
+                            <td data-label="Ordre" role="cell">
+                                <div>{{ product.displayOrder }}</div>
                             </td>
 
-                            <td>
-                                <a href="{{ path(
-                                    'app_product_show',
-                                    { id: product.id }
-                                ) }}">
-                                    Voir
-                                </a>
+                            <td data-label="Actions" role="cell">
 
-                                <a href="{{ path(
-                                    'app_product_edit',
-                                    { id: product.id }
-                                ) }}">
-                                    Modifier
-                                </a>
+                                <div class="aka-admin-row-actions">
+
+                                    <a
+                                        href="{{ path('app_product_show', {
+                                            id: product.id
+                                        }) }}"
+                                        class="aka-admin-button aka-admin-button--outline"
+                                    >
+                                        Voir
+                                    </a>
+
+                                    <a
+                                        href="{{ path('app_product_edit', {
+                                            id: product.id
+                                        }) }}"
+                                        class="aka-admin-button"
+                                    >
+                                        Modifier
+                                    </a>
+
+                                </div>
+
                             </td>
+
                         </tr>
+
                     {% endfor %}
+
                 </tbody>
             </table>
-        {% endif %}
-    </main>
+        </div>
+
+    {% endif %}
+
 {% endblock %}
