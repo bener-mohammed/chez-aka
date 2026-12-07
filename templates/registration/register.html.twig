@@ -2,40 +2,138 @@
 
 {% block title %}Créer un compte - Chez Aka{% endblock %}
 
+{% block meta_description %}
+    Créez votre compte Chez Aka pour passer vos commandes Click & Collect.
+{% endblock %}
+
 {% block body %}
-    <main>
-        <h1>Créer un compte</h1>
+    <main class="auth-page">
 
-        <p>
-            Créez votre compte pour pouvoir passer
-            une commande Click & Collect.
-        </p>
+        <section
+            class="auth-card auth-card--register"
+            aria-labelledby="register-title"
+        >
 
-        {{ form_start(registrationForm) }}
+            <header class="auth-heading">
 
-            {{ form_row(registrationForm.firstName) }}
+                <p class="auth-eyebrow">
+                    Votre espace client
+                </p>
 
-            {{ form_row(registrationForm.lastName) }}
+                <h1 id="register-title" class="auth-title">
+                    Créer un compte
+                </h1>
 
-            {{ form_row(registrationForm.email) }}
+                <p class="auth-description">
+                    Créez votre compte pour commander vos plats
+                    préférés en Click & Collect.
+                </p>
 
-            {{ form_row(registrationForm.phoneNumber) }}
+            </header>
 
-            {{ form_row(registrationForm.plainPassword) }}
+            {{ form_start(registrationForm, {
+                'attr': {
+                    'class': 'auth-form'
+                }
+            }) }}
 
-            {{ form_row(registrationForm.agreeTerms) }}
+                {{ form_errors(registrationForm) }}
 
-            <button type="submit">
-                Créer mon compte
-            </button>
+                <div class="auth-grid">
 
-        {{ form_end(registrationForm) }}
+                    {{ form_row(registrationForm.firstName, {
+                        'row_attr': {'class': 'auth-field'},
+                        'attr': {
+                            'autocomplete': 'given-name'
+                        }
+                    }) }}
 
-        <p>
-            Vous avez déjà un compte ?
-            <a href="{{ path('app_login') }}">
-                Se connecter
-            </a>
-        </p>
+                    {{ form_row(registrationForm.lastName, {
+                        'row_attr': {'class': 'auth-field'},
+                        'attr': {
+                            'autocomplete': 'family-name'
+                        }
+                    }) }}
+
+                    {{ form_row(registrationForm.email, {
+                        'row_attr': {'class': 'auth-field'},
+                        'attr': {
+                            'autocomplete': 'email'
+                        }
+                    }) }}
+
+                    {{ form_row(registrationForm.phoneNumber, {
+                        'row_attr': {'class': 'auth-field'},
+                        'attr': {
+                            'autocomplete': 'tel'
+                        }
+                    }) }}
+
+                </div>
+
+                <div class="auth-form-section">
+
+                    <h2>Sécuriser votre compte</h2>
+
+                    {{ form_errors(registrationForm.plainPassword) }}
+
+                    <div class="auth-grid">
+
+                        {{ form_row(registrationForm.plainPassword.first, {
+                            'row_attr': {'class': 'auth-field'},
+                            'attr': {
+                                'autocomplete': 'new-password',
+                                'aria-describedby': 'password-help'
+                            }
+                        }) }}
+
+                        {{ form_row(registrationForm.plainPassword.second, {
+                            'row_attr': {'class': 'auth-field'},
+                            'attr': {
+                                'autocomplete': 'new-password'
+                            }
+                        }) }}
+
+                    </div>
+
+                    <p id="password-help" class="auth-help">
+                        Votre mot de passe doit contenir
+                        au moins 12 caractères.
+                    </p>
+
+                </div>
+
+                <div class="auth-terms">
+
+                    <div class="auth-checkbox">
+
+                        {{ form_widget(registrationForm.agreeTerms) }}
+
+                        {{ form_label(registrationForm.agreeTerms) }}
+
+                    </div>
+
+                    {{ form_errors(registrationForm.agreeTerms) }}
+
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Créer mon compte
+                </button>
+
+            {{ form_end(registrationForm) }}
+
+            <div class="auth-footer">
+
+                <span>Vous avez déjà un compte ?</span>
+
+                <a href="{{ path('app_login') }}">
+                    Se connecter
+                </a>
+
+            </div>
+
+        </section>
+
     </main>
 {% endblock %}

@@ -2096,3 +2096,186 @@ main.click-collect-page {
         width: 100%;
     }
 }
+
+/* =========================================================
+   CHEZ AKA - HARMONISATION DE L'AUTHENTIFICATION
+   ========================================================= */
+
+.auth-card,
+.auth-card * {
+    box-sizing: border-box;
+}
+
+.auth-card--register {
+    max-width: 760px;
+}
+
+/* En-tête */
+
+.auth-heading {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.auth-heading .auth-eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.auth-heading .auth-title {
+    margin: 0 0 1rem;
+    line-height: 1.2;
+}
+
+.auth-heading .auth-description {
+    max-width: 460px;
+    margin: 0 auto;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Formulaire */
+
+.auth-card .auth-form {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    gap: 1.5rem;
+}
+
+.auth-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.auth-card .auth-field {
+    min-width: 0;
+    margin: 0;
+}
+
+.auth-card .auth-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    margin: 0;
+    padding: 0.85rem 1rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+}
+
+/* Section mot de passe */
+
+.auth-form-section {
+    min-width: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.auth-form-section h2 {
+    margin: 0 0 1.25rem;
+    color: var(--color-accent);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.auth-card .auth-help {
+    margin: 0.85rem 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* Conditions d'utilisation */
+
+.auth-terms {
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+}
+
+.auth-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.auth-checkbox input[type="checkbox"] {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    margin: 3px 0 0;
+    padding: 0;
+    appearance: auto;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+}
+
+.auth-checkbox label {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.65;
+    cursor: pointer;
+}
+
+/* Erreurs de validation Symfony */
+
+.auth-form ul {
+    margin: 0.25rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.auth-form ul li {
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 0.35rem;
+    border-left: 3px solid #e69494;
+    border-radius: 4px;
+    background: rgba(165, 49, 49, 0.15);
+    color: #ffb6b6;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.auth-card input:focus-visible,
+.auth-card button:focus-visible,
+.auth-card a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Bouton principal */
+
+.auth-card .auth-submit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 0;
+    border-radius: var(--radius-sm);
+}
+
+/* Tablette et ordinateur */
+
+@media (min-width: 650px) {
+    .auth-card--register .auth-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+    }
+
+    .auth-card--register {
+        padding: 2.75rem;
+    }
+}
