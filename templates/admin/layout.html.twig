@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="aka-admin-page aka-admin-list-page">
+        <div class="aka-admin-container">
+
+            <header class="aka-admin-heading">
+                <p class="aka-admin-eyebrow">Administration Chez Aka</p>
+
+                <h1>{% block admin_title %}{% endblock %}</h1>
+            </header>
+
+            {% include 'admin/_navigation.html.twig' %}
+
+            <div class="aka-admin-content">
+
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div
+                            class="aka-admin-alert aka-admin-alert--{{ label }}"
+                            role="status"
+                        >
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+
+                {% block admin_content %}{% endblock %}
+
+            </div>
+
+            <div class="aka-admin-account-actions">
+                <a href="/" class="aka-admin-secondary-button">
+                    Retour au site
+                </a>
+
+                <a
+                    href="{{ path('app_logout') }}"
+                    class="aka-admin-secondary-button"
+                >
+                    Se déconnecter
+                </a>
+            </div>
+
+        </div>
+    </main>
+{% endblock %}

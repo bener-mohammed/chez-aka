@@ -1,0 +1,585 @@
+
+/* =========================================
+   CHEZ AKA - ADMINISTRATION
+   Mobile-first
+   ========================================= */
+
+.aka-admin-page {
+    --admin-burgundy: #481d29;
+    --admin-burgundy-dark: #35141e;
+    --admin-gold: #d8b77d;
+    --admin-cream: #f7f1e7;
+    --admin-text: #302326;
+    --admin-muted: #74676a;
+    --admin-border: #ded3c7;
+
+    background-color: var(--admin-cream);
+    color: var(--admin-text);
+    min-height: 65vh;
+    padding: 48px 16px;
+}
+
+.aka-admin-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* En-tête */
+
+.aka-admin-heading {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.aka-admin-heading .aka-admin-eyebrow {
+    color: var(--admin-burgundy);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+.aka-admin-heading h1 {
+    color: var(--admin-burgundy);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin: 0 0 20px;
+}
+
+.aka-admin-heading p {
+    color: var(--admin-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 6px 0;
+}
+
+/* Navigation administrative */
+
+.aka-admin-navigation {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.aka-admin-navigation .aka-admin-navigation-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    padding: 18px 20px;
+    background-color: var(--admin-burgundy);
+    color: #f7e6c6;
+    border: 1px solid var(--admin-burgundy);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.aka-admin-navigation .aka-admin-navigation-link:hover {
+    background-color: var(--admin-burgundy-dark);
+    color: #ffffff;
+}
+
+/* Actions du compte */
+
+.aka-admin-account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    border-top: 1px solid var(--admin-border);
+    margin-top: 36px;
+    padding-top: 28px;
+}
+
+.aka-admin-account-actions .aka-admin-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 22px;
+    border: 1px solid var(--admin-burgundy);
+    border-radius: 6px;
+    color: var(--admin-burgundy);
+    background-color: transparent;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.aka-admin-account-actions .aka-admin-secondary-button:hover {
+    background-color: var(--admin-burgundy);
+    color: #ffffff;
+}
+
+/* Accessibilité clavier */
+
+.aka-admin-page a:focus-visible {
+    outline: 3px solid #986d32;
+    outline-offset: 4px;
+}
+
+/* Tablettes */
+
+@media (min-width: 576px) {
+    .aka-admin-page {
+        padding: 60px 24px;
+    }
+
+    .aka-admin-navigation {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* Ordinateurs */
+
+@media (min-width: 992px) {
+    .aka-admin-page {
+        padding: 80px 32px;
+    }
+
+    .aka-admin-navigation {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .aka-admin-navigation .aka-admin-navigation-link {
+        min-height: 90px;
+    }
+}
+
+
+/* =========================================
+   ADMINISTRATION - LISTES ET DETAILS
+   ========================================= */
+
+.aka-admin-list-page {
+    padding-top: 32px;
+    padding-bottom: 48px;
+}
+
+.aka-admin-list-page *,
+.aka-admin-list-page *::before,
+.aka-admin-list-page *::after {
+    box-sizing: border-box;
+}
+
+.aka-admin-list-page .aka-admin-container {
+    max-width: 1400px;
+    min-width: 0;
+}
+
+.aka-admin-list-page .aka-admin-heading {
+    margin-bottom: 24px;
+}
+
+.aka-admin-list-page .aka-admin-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.aka-admin-list-page .aka-admin-navigation-link {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+}
+
+.aka-admin-content {
+    margin-top: 30px;
+    min-width: 0;
+}
+
+.aka-admin-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.aka-admin-section-heading h2 {
+    color: var(--admin-burgundy);
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.aka-admin-section-heading p {
+    color: var(--admin-muted);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* Tableaux */
+
+.aka-admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.aka-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    color: var(--admin-text);
+    font-size: 0.85rem;
+}
+
+.aka-admin-table th {
+    padding: 16px 14px;
+    background-color: var(--admin-burgundy);
+    color: #f7e6c6;
+    font-weight: 600;
+    text-align: left;
+}
+
+.aka-admin-table td {
+    padding: 18px 14px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e8dfd5;
+    overflow-wrap: anywhere;
+}
+
+.aka-admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.aka-admin-table tbody tr:hover {
+    background-color: #fcf8f3;
+}
+
+.aka-admin-muted {
+    display: block;
+    margin-top: 4px;
+    color: var(--admin-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.aka-admin-price {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Statuts */
+
+.aka-admin-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background-color: #eeece9;
+    color: #544b4b;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.aka-admin-status--pending,
+.aka-admin-status--pending_payment {
+    background-color: #fff0cc;
+    color: #79500b;
+}
+
+.aka-admin-status--confirmed,
+.aka-admin-status--ready,
+.aka-admin-status--succeeded {
+    background-color: #e2efe5;
+    color: #28583f;
+}
+
+.aka-admin-status--preparing {
+    background-color: #e1eaf5;
+    color: #345477;
+}
+
+.aka-admin-status--refused,
+.aka-admin-status--cancelled,
+.aka-admin-status--failed {
+    background-color: #f7e2e3;
+    color: #8c303b;
+}
+
+.aka-admin-status--collected,
+.aka-admin-status--refunded {
+    background-color: #e8e8e8;
+    color: #4a4a4a;
+}
+
+/* Boutons et formulaires */
+
+.aka-admin-row-actions,
+.aka-admin-action-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+}
+
+.aka-admin-action-form select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px;
+    border: 1px solid #cfc5bc;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: var(--admin-text);
+    font: inherit;
+}
+
+.aka-admin-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 13px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background-color: var(--admin-burgundy);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}
+
+.aka-admin-action-form .aka-admin-button {
+    width: 100%;
+}
+
+.aka-admin-button:hover {
+    filter: brightness(0.90);
+}
+
+.aka-admin-button--outline {
+    background-color: #ffffff;
+    color: var(--admin-burgundy);
+    border-color: var(--admin-burgundy);
+}
+
+.aka-admin-button--success {
+    background-color: #28583f;
+    color: #ffffff;
+}
+
+.aka-admin-button--danger {
+    background-color: #963a42;
+    color: #ffffff;
+}
+
+.aka-admin-list-page button:focus-visible,
+.aka-admin-list-page select:focus-visible,
+.aka-admin-table-wrapper:focus-visible {
+    outline: 3px solid #986d32;
+    outline-offset: 3px;
+}
+
+/* Messages flash */
+
+.aka-admin-alert {
+    padding: 15px 18px;
+    margin-bottom: 18px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background-color: #ffffff;
+    line-height: 1.5;
+}
+
+.aka-admin-alert--success {
+    background-color: #e2efe5;
+    border-color: #b7d4be;
+    color: #28583f;
+}
+
+.aka-admin-alert--warning {
+    background-color: #fff0cc;
+    border-color: #e4ce96;
+    color: #79500b;
+}
+
+.aka-admin-alert--danger,
+.aka-admin-alert--error {
+    background-color: #f7e2e3;
+    border-color: #dfb5b8;
+    color: #8c303b;
+}
+
+.aka-admin-empty {
+    padding: 35px 20px;
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: var(--admin-muted);
+    text-align: center;
+}
+
+/* Détail des commandes */
+
+.aka-admin-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.aka-admin-detail-header h2 {
+    margin: 0;
+    color: var(--admin-burgundy);
+    font-size: 1.2rem;
+    overflow-wrap: anywhere;
+}
+
+.aka-admin-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.aka-admin-panel {
+    min-width: 0;
+    padding: 22px;
+    margin-bottom: 16px;
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: var(--admin-text);
+}
+
+.aka-admin-detail-grid .aka-admin-panel {
+    margin-bottom: 0;
+}
+
+.aka-admin-panel h2 {
+    margin: 0 0 18px;
+    font-size: 1.1rem;
+    color: var(--admin-burgundy);
+}
+
+.aka-admin-panel p {
+    margin: 10px 0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.aka-admin-panel .aka-admin-table {
+    min-width: 420px;
+}
+
+.aka-admin-panel .aka-admin-total {
+    margin-top: 20px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--admin-burgundy);
+    text-align: right;
+}
+
+/* Mobile : transformation des lignes en fiches */
+
+@media (max-width: 849px) {
+
+    .aka-admin-table-wrapper:has(.aka-admin-responsive-table) {
+        background: transparent;
+        border: 0;
+        overflow: visible;
+    }
+
+    .aka-admin-responsive-table {
+        display: block;
+        background: transparent;
+    }
+
+    .aka-admin-responsive-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .aka-admin-responsive-table tbody {
+        display: grid;
+        gap: 16px;
+    }
+
+    .aka-admin-responsive-table tbody tr {
+        display: block;
+        padding: 16px;
+        background-color: #ffffff;
+        border: 1px solid var(--admin-border);
+        border-radius: 8px;
+    }
+
+    .aka-admin-responsive-table td {
+        display: grid;
+        grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+        align-items: start;
+        gap: 10px;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee6de;
+    }
+
+    .aka-admin-responsive-table td::before {
+        content: attr(data-label);
+        color: var(--admin-muted);
+        font-weight: 600;
+        font-size: 0.8rem;
+    }
+
+    .aka-admin-responsive-table td:last-child {
+        border-bottom: 0;
+    }
+
+    .aka-admin-responsive-table td[data-label="Actions"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Tablettes et ordinateurs */
+
+@media (min-width: 576px) {
+
+    .aka-admin-list-page .aka-admin-navigation {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .aka-admin-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 850px) {
+
+    .aka-admin-responsive-table {
+        min-width: 800px;
+    }
+
+    .aka-admin-list-page {
+        padding: 48px 24px;
+    }
+}
+
+@media (min-width: 1100px) {
+
+    .aka-admin-list-page .aka-admin-navigation {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+}

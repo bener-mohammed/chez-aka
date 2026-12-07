@@ -1,147 +1,194 @@
-{% extends 'base.html.twig' %}
+
+{% extends 'admin/layout.html.twig' %}
 
 {% block title %}Réservations - Administration Chez Aka{% endblock %}
 
-{% block body %}
-    <main>
-        <h1>Réservations</h1>
+{% block admin_title %}Réservations{% endblock %}
 
-        {% for label, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="alert alert-{{ label }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endfor %}
+{% block admin_content %}
 
-        {% if reservations is empty %}
-            <p>Aucune réservation pour le moment.</p>
-        {% else %}
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Heure</th>
-                        <th>Client</th>
-                        <th>Personnes</th>
-                        <th>Préférence</th>
-                        <th>Zone confirmée</th>
-                        <th>Statut</th>
-                        <th>Actions</th>
+    {% set statuses = {
+        'PENDING': 'En attente',
+        'CONFIRMED': 'Confirmée',
+        'REFUSED': 'Refusée'
+    } %}
+
+    {% set areas = {
+        'INDOOR': 'Intérieur',
+        'TERRACE': 'Terrasse'
+    } %}
+
+    <div class="aka-admin-section-heading">
+        <h2>Liste des réservations</h2>
+
+        <p>{{ reservations|length }} réservation(s)</p>
+    </div>
+
+    {% if reservations is empty %}
+
+        <div class="aka-admin-empty">
+            Aucune réservation pour le moment.
+        </div>
+
+    {% else %}
+
+        <div class="aka-admin-table-wrapper">
+            <table
+                class="aka-admin-table aka-admin-responsive-table"
+                role="table"
+                aria-label="Liste des réservations"
+            >
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th role="columnheader" scope="col">Date</th>
+                        <th role="columnheader" scope="col">Client</th>
+                        <th role="columnheader" scope="col">Personnes</th>
+                        <th role="columnheader" scope="col">Préférence</th>
+                        <th role="columnheader" scope="col">Zone confirmée</th>
+                        <th role="columnheader" scope="col">Statut</th>
+                        <th role="columnheader" scope="col">Actions</th>
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody role="rowgroup">
+
                     {% for reservation in reservations %}
-                        <tr>
-                            <td>
-                                {{ reservation.serviceDay.serviceDate|date('d/m/Y') }}
+                        <tr role="row">
+
+                            <td role="cell" data-label="Date">
+                                <div>
+                                    {% if reservation.serviceDay %}
+                                        <strong>
+                                            {{ reservation.serviceDay.serviceDate|date('d/m/Y') }}
+                                        </strong>
+                                    {% else %}
+                                        —
+                                    {% endif %}
+
+                                    <span class="aka-admin-muted">
+                                        {{ reservation.reservationTime|date('H:i') }}
+                                    </span>
+                                </div>
                             </td>
 
-                            <td>
-                                {{ reservation.reservationTime|date('H:i') }}
+                            <td role="cell" data-label="Client">
+                                <div>
+                                    <strong>
+                                        {{ reservation.firstName }}
+                                        {{ reservation.lastName }}
+                                    </strong>
+                                </div>
                             </td>
 
-                            <td>
-                                {{ reservation.firstName }}
-                                {{ reservation.lastName }}
+                            <td role="cell" data-label="Personnes">
+                                <div>{{ reservation.partySize }}</div>
                             </td>
 
-                            <td>
-                                {{ reservation.partySize }}
+                            <td role="cell" data-label="Préférence">
+                                <div>
+                                    {{ areas[reservation.areaPreference ?? '']|default('Sans préférence') }}
+                                </div>
                             </td>
 
-                            <td>
-                                {% if reservation.areaPreference == 'INDOOR' %}
-                                    Intérieur
-                                {% elseif reservation.areaPreference == 'TERRACE' %}
-                                    Terrasse
-                                {% else %}
-                                    Sans préférence
-                                {% endif %}
+                            <td role="cell" data-label="Zone confirmée">
+                                <div>
+                                    {{ areas[reservation.confirmedArea ?? '']|default('—') }}
+                                </div>
                             </td>
 
-                            <td>
-                                {% if reservation.confirmedArea == 'INDOOR' %}
-                                    Intérieur
-                                {% elseif reservation.confirmedArea == 'TERRACE' %}
-                                    Terrasse
-                                {% else %}
-                                    —
-                                {% endif %}
+                            <td role="cell" data-label="Statut">
+                                <div>
+                                    <span class="aka-admin-status aka-admin-status--{{ reservation.status|lower }}">
+                                        {{ statuses[reservation.status]|default(reservation.status) }}
+                                    </span>
+                                </div>
                             </td>
 
-                            <td>
-                                {% if reservation.status == 'PENDING' %}
-                                    En attente
-                                {% elseif reservation.status == 'CONFIRMED' %}
-                                    Confirmée
-                                {% elseif reservation.status == 'REFUSED' %}
-                                    Refusée
-                                {% else %}
-                                    {{ reservation.status }}
-                                {% endif %}
-                            </td>
+                            <td role="cell" data-label="Actions">
 
-                            <td>
-                                {% if reservation.status == 'PENDING' %}
+                                <div class="aka-admin-row-actions">
 
-                                    <form
-                                        method="post"
-                                        action="{{ path(
-                                            'app_admin_reservation_confirm',
-                                            { id: reservation.id }
-                                        ) }}"
-                                    >
-                                        <select name="confirmed_area" required>
-                                            <option value="">
-                                                Choisir une zone
-                                            </option>
-                                            <option value="INDOOR">
-                                                Intérieur
-                                            </option>
-                                            <option value="TERRACE">
-                                                Terrasse
-                                            </option>
-                                        </select>
+                                    {% if reservation.status == 'PENDING' %}
 
-                                        <input
-                                            type="hidden"
-                                            name="_token"
-                                            value="{{ csrf_token('confirm' ~ reservation.id) }}"
+                                        <form
+                                            method="post"
+                                            action="{{ path('app_admin_reservation_confirm', {
+                                                id: reservation.id
+                                            }) }}"
+                                            class="aka-admin-action-form"
                                         >
+                                            <select
+                                                name="confirmed_area"
+                                                aria-label="Zone à confirmer pour {{ reservation.firstName }} {{ reservation.lastName }}"
+                                                required
+                                            >
+                                                <option value="">
+                                                    Choisir une zone
+                                                </option>
 
-                                        <button type="submit">
-                                            Confirmer
-                                        </button>
-                                    </form>
+                                                <option value="INDOOR">
+                                                    Intérieur
+                                                </option>
 
-                                    <form
-                                        method="post"
-                                        action="{{ path(
-                                            'app_admin_reservation_refuse',
-                                            { id: reservation.id }
-                                        ) }}"
-                                    >
-                                        <input
-                                            type="hidden"
-                                            name="_token"
-                                            value="{{ csrf_token('refuse' ~ reservation.id) }}"
+                                                <option value="TERRACE">
+                                                    Terrasse
+                                                </option>
+                                            </select>
+
+                                            <input
+                                                type="hidden"
+                                                name="_token"
+                                                value="{{ csrf_token('confirm' ~ reservation.id) }}"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="aka-admin-button aka-admin-button--success"
+                                            >
+                                                Confirmer
+                                            </button>
+                                        </form>
+
+                                        <form
+                                            method="post"
+                                            action="{{ path('app_admin_reservation_refuse', {
+                                                id: reservation.id
+                                            }) }}"
+                                            class="aka-admin-action-form"
                                         >
+                                            <input
+                                                type="hidden"
+                                                name="_token"
+                                                value="{{ csrf_token('refuse' ~ reservation.id) }}"
+                                            >
 
-                                        <button type="submit">
-                                            Refuser
-                                        </button>
-                                    </form>
+                                            <button
+                                                type="submit"
+                                                class="aka-admin-button aka-admin-button--danger"
+                                            >
+                                                Refuser
+                                            </button>
+                                        </form>
 
-                                {% else %}
-                                    Déjà traitée
-                                {% endif %}
+                                    {% else %}
+
+                                        <span class="aka-admin-muted">
+                                            Déjà traitée
+                                        </span>
+
+                                    {% endif %}
+
+                                </div>
+
                             </td>
+
                         </tr>
                     {% endfor %}
+
                 </tbody>
             </table>
-        {% endif %}
-    </main>
+        </div>
+
+    {% endif %}
+
 {% endblock %}

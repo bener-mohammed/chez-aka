@@ -2,16 +2,45 @@
 
 {% block title %}Administration - Chez Aka{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/admin.css') }}">
+{% endblock %}
+
 {% block body %}
-    <h1>Administration Chez Aka</h1>
+    <main class="aka-admin-page">
+        <div class="aka-admin-container">
 
-    <p>
-        Bienvenue {{ app.user.firstName }} {{ app.user.lastName }}.
-    </p>
+            <header class="aka-admin-heading">
+                <p class="aka-admin-eyebrow">Chez Aka</p>
 
-    <p>
-        Connecté avec : {{ app.user.userIdentifier }}
-    </p>
+                <h1>Espace administration</h1>
 
-    <a href="{{ path('app_logout') }}">Se déconnecter</a>
+                <p>
+                    Bienvenue, {{ app.user.firstName }}
+                    {{ app.user.lastName }}.
+                </p>
+
+                <p>
+                    Sélectionnez la rubrique que vous souhaitez gérer.
+                </p>
+            </header>
+
+            {% include 'admin/_navigation.html.twig' %}
+
+            <div class="aka-admin-account-actions">
+                <a href="/" class="aka-admin-secondary-button">
+                    Retour au site
+                </a>
+
+                <a
+                    href="{{ path('app_logout') }}"
+                    class="aka-admin-secondary-button"
+                >
+                    Se déconnecter
+                </a>
+            </div>
+
+        </div>
+    </main>
 {% endblock %}

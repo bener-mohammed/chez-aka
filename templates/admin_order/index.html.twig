@@ -1,192 +1,177 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}
-    Commandes - Administration Chez Aka
-{% endblock %}
+{% block title %}Commandes - Administration Chez Aka{% endblock %}
 
-{% block body %}
-    <main>
-        <h1>Commandes Click & Collect</h1>
+{% block admin_title %}Commandes Click & Collect{% endblock %}
 
-        {% for label, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="alert alert-{{ label }}">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endfor %}
+{% block admin_content %}
 
-        {% if orders is empty %}
-            <p>Aucune commande pour le moment.</p>
-        {% else %}
-            <table>
-                <thead>
-                    <tr>
-                        <th>Commande</th>
-                        <th>Client</th>
-                        <th>Retrait</th>
-                        <th>Total</th>
-                        <th>Statut</th>
-                        <th>Actions</th>
+    {% set statuses = {
+        'PENDING_PAYMENT': 'Paiement en attente',
+        'CONFIRMED': 'Confirmée et payée',
+        'PREPARING': 'En préparation',
+        'READY': 'Prête',
+        'COLLECTED': 'Récupérée',
+        'CANCELLED': 'Annulée'
+    } %}
+
+    {% set transitions = {
+        'CONFIRMED': {
+            'status': 'PREPARING',
+            'label': 'Commencer la préparation'
+        },
+        'PREPARING': {
+            'status': 'READY',
+            'label': 'Marquer comme prête'
+        },
+        'READY': {
+            'status': 'COLLECTED',
+            'label': 'Commande récupérée'
+        }
+    } %}
+
+    <div class="aka-admin-section-heading">
+        <h2>Liste des commandes</h2>
+        <p>{{ orders|length }} commande(s)</p>
+    </div>
+
+    {% if orders is empty %}
+
+        <div class="aka-admin-empty">
+            Aucune commande pour le moment.
+        </div>
+
+    {% else %}
+
+        <div class="aka-admin-table-wrapper">
+
+            <table
+                class="aka-admin-table aka-admin-responsive-table"
+                role="table"
+                aria-label="Liste des commandes"
+            >
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <th role="columnheader" scope="col">Commande</th>
+                        <th role="columnheader" scope="col">Client</th>
+                        <th role="columnheader" scope="col">Retrait</th>
+                        <th role="columnheader" scope="col">Total</th>
+                        <th role="columnheader" scope="col">Statut</th>
+                        <th role="columnheader" scope="col">Actions</th>
                     </tr>
                 </thead>
 
-                <tbody>
+                <tbody role="rowgroup">
+
                     {% for order in orders %}
-                        <tr>
-                            <td>
-                                {{ order.orderNumber }}
+                        <tr role="row">
+
+                            <td role="cell" data-label="Commande">
+                                <div>
+                                    <strong>{{ order.orderNumber }}</strong>
+                                </div>
                             </td>
 
-                            <td>
-                                {{ order.user.firstName }}
-                                {{ order.user.lastName }}
+                            <td role="cell" data-label="Client">
+                                <div>
+                                    {% if order.user %}
+                                        <strong>
+                                            {{ order.user.firstName }}
+                                            {{ order.user.lastName }}
+                                        </strong>
 
-                                <br>
-
-                                {{ order.user.email }}
+                                        <span class="aka-admin-muted">
+                                            {{ order.user.email }}
+                                        </span>
+                                    {% else %}
+                                        Client indisponible
+                                    {% endif %}
+                                </div>
                             </td>
 
-                            <td>
-                                {{ order.serviceDay.serviceDate|date('d/m/Y') }}
-                                à
-                                {{ order.pickupTime|date('H:i') }}
+                            <td role="cell" data-label="Retrait">
+                                <div>
+                                    {% if order.serviceDay %}
+                                        <strong>
+                                            {{ order.serviceDay.serviceDate|date('d/m/Y') }}
+                                        </strong>
+                                    {% else %}
+                                        —
+                                    {% endif %}
+
+                                    <span class="aka-admin-muted">
+                                        {{ order.pickupTime|date('H:i') }}
+                                    </span>
+                                </div>
                             </td>
 
-                            <td>
-                                {{ order.totalAmount|number_format(2, ',', ' ') }}
-                                €
+                            <td role="cell" data-label="Total">
+                                <div class="aka-admin-price">
+                                    {{ order.totalAmount|number_format(2, ',', ' ') }} €
+                                </div>
                             </td>
 
-                            <td>
-                                {% if order.status == 'PENDING_PAYMENT' %}
-                                    Paiement en attente
-
-                                {% elseif order.status == 'CONFIRMED' %}
-                                    Confirmée et payée
-
-                                {% elseif order.status == 'PREPARING' %}
-                                    En préparation
-
-                                {% elseif order.status == 'READY' %}
-                                    Prête
-
-                                {% elseif order.status == 'COLLECTED' %}
-                                    Récupérée
-
-                                {% elseif order.status == 'CANCELLED' %}
-                                    Annulée
-
-                                {% else %}
-                                    {{ order.status }}
-                                {% endif %}
+                            <td role="cell" data-label="Statut">
+                                <div>
+                                    <span class="aka-admin-status aka-admin-status--{{ order.status|lower }}">
+                                        {{ statuses[order.status]|default(order.status) }}
+                                    </span>
+                                </div>
                             </td>
 
-                            <td>
-                                {# Toujours disponible #}
-                                <p>
-                                    <a href="{{ path(
-                                        'app_admin_order_show',
-                                        { id: order.id }
-                                    ) }}">
+                            <td role="cell" data-label="Actions">
+
+                                <div class="aka-admin-row-actions">
+
+                                    <a
+                                        href="{{ path('app_admin_order_show', {
+                                            id: order.id
+                                        }) }}"
+                                        class="aka-admin-button aka-admin-button--outline"
+                                    >
                                         Voir le détail
                                     </a>
-                                </p>
 
-                                {# Actions dépendantes du statut #}
+                                    {% if transitions[order.status] is defined %}
 
-                                {% if order.status == 'CONFIRMED' %}
-                                    <form
-                                        method="post"
-                                        action="{{ path(
-                                            'app_admin_order_status',
-                                            {
+                                        {% set transition = transitions[order.status] %}
+
+                                        <form
+                                            method="post"
+                                            action="{{ path('app_admin_order_status', {
                                                 id: order.id,
-                                                status: 'PREPARING'
-                                            }
-                                        ) }}"
-                                    >
-                                        <input
-                                            type="hidden"
-                                            name="_token"
-                                            value="{{ csrf_token(
-                                                'order_status_' ~ order.id
-                                            ) }}"
+                                                status: transition.status
+                                            }) }}"
+                                            class="aka-admin-action-form"
                                         >
+                                            <input
+                                                type="hidden"
+                                                name="_token"
+                                                value="{{ csrf_token('order_status_' ~ order.id) }}"
+                                            >
 
-                                        <button type="submit">
-                                            Commencer la préparation
-                                        </button>
-                                    </form>
+                                            <button
+                                                type="submit"
+                                                class="aka-admin-button aka-admin-button--success"
+                                            >
+                                                {{ transition.label }}
+                                            </button>
+                                        </form>
 
-                                {% elseif order.status == 'PREPARING' %}
-                                    <form
-                                        method="post"
-                                        action="{{ path(
-                                            'app_admin_order_status',
-                                            {
-                                                id: order.id,
-                                                status: 'READY'
-                                            }
-                                        ) }}"
-                                    >
-                                        <input
-                                            type="hidden"
-                                            name="_token"
-                                            value="{{ csrf_token(
-                                                'order_status_' ~ order.id
-                                            ) }}"
-                                        >
+                                    {% endif %}
 
-                                        <button type="submit">
-                                            Marquer comme prête
-                                        </button>
-                                    </form>
+                                </div>
 
-                                {% elseif order.status == 'READY' %}
-                                    <form
-                                        method="post"
-                                        action="{{ path(
-                                            'app_admin_order_status',
-                                            {
-                                                id: order.id,
-                                                status: 'COLLECTED'
-                                            }
-                                        ) }}"
-                                    >
-                                        <input
-                                            type="hidden"
-                                            name="_token"
-                                            value="{{ csrf_token(
-                                                'order_status_' ~ order.id
-                                            ) }}"
-                                        >
-
-                                        <button type="submit">
-                                            Commande récupérée
-                                        </button>
-                                    </form>
-
-                                {% elseif order.status == 'COLLECTED' %}
-                                    <span>
-                                        Commande terminée
-                                    </span>
-
-                                {% elseif order.status == 'PENDING_PAYMENT' %}
-                                    <span>
-                                        En attente du paiement client
-                                    </span>
-
-                                {% elseif order.status == 'CANCELLED' %}
-                                    <span>
-                                        Commande annulée
-                                    </span>
-                                {% endif %}
                             </td>
+
                         </tr>
                     {% endfor %}
+
                 </tbody>
             </table>
-        {% endif %}
-    </main>
+
+        </div>
+
+    {% endif %}
+
 {% endblock %}

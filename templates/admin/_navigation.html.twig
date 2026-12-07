@@ -1,0 +1,55 @@
+<nav
+    class="aka-admin-navigation"
+    aria-label="Navigation de l'administration"
+>
+    {% if app.request.attributes.get('_route') != 'app_admin' %}
+        <a
+            href="{{ path('app_admin') }}"
+            class="aka-admin-navigation-link"
+        >
+            Tableau de bord
+        </a>
+    {% endif %}
+
+    <a
+        href="{{ path('app_admin_reservation_index') }}"
+        class="aka-admin-navigation-link"
+    >
+        Réservations
+    </a>
+
+    <a
+        href="{{ path('app_admin_order_index') }}"
+        class="aka-admin-navigation-link"
+    >
+        Click & Collect
+    </a>
+
+    <a
+        href="{{ path('app_product_index') }}"
+        class="aka-admin-navigation-link"
+    >
+        Produits
+    </a>
+
+    <a
+        href="{{ path('app_product_category_index') }}"
+        class="aka-admin-navigation-link"
+    >
+        Catégories
+    </a>
+
+    <a
+        href="{{ path('app_service_day_index') }}"
+        class="aka-admin-navigation-link"
+    >
+        Jours de service
+    </a>
+
+    <a
+        href="{{ path('app_restaurant_event_index') }}"
+        class="aka-admin-navigation-link"
+    >
+        Événements
+    </a>
+</nav>
