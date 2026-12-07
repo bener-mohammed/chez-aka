@@ -583,3 +583,96 @@
         grid-template-columns: repeat(7, minmax(0, 1fr));
     }
 }
+
+/* =========================================
+   ADMINISTRATION - FORMULAIRES CRUD
+   ========================================= */
+
+.aka-admin-crud-panel {
+    max-width: 900px;
+    margin-inline: auto;
+}
+
+.aka-admin-crud-form {
+    display: grid;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: none;
+    margin: 0 0 1.5rem;
+}
+
+.aka-admin-crud-form label {
+    color: var(--admin-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.aka-admin-crud-form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.aka-admin-crud-form select,
+.aka-admin-crud-form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    background-color: #faf8f4;
+    color: var(--admin-text);
+    font: inherit;
+}
+
+.aka-admin-crud-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.aka-admin-crud-form input[type="checkbox"],
+.aka-admin-crud-form input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    accent-color: var(--admin-burgundy);
+}
+
+.aka-admin-crud-form ul {
+    padding: 10px 15px;
+    background-color: #f7e2e3;
+    color: #8c303b;
+    border-radius: 5px;
+    list-style: none;
+}
+
+.aka-admin-crud-panel > .aka-admin-button {
+    margin-top: 20px;
+    margin-right: 8px;
+}
+
+.aka-admin-delete-form {
+    margin: 24px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--admin-border);
+}
+
+.aka-admin-crud-panel .aka-admin-table {
+    min-width: 0;
+}
+
+.aka-admin-crud-panel .aka-admin-table th {
+    width: 35%;
+    background-color: #f4ede4;
+    color: var(--admin-burgundy);
+    border-bottom: 1px solid var(--admin-border);
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 650px) {
+    .aka-admin-crud-panel {
+        padding: 32px;
+    }
+
+    .aka-admin-crud-form > .aka-admin-button {
+        justify-self: start;
+        min-width: 180px;
+    }
+}

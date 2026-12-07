@@ -1,11 +1,14 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}New ServiceDay{% endblock %}
+{% block title %}Ajouter un jour de service - Chez Aka{% endblock %}
 
-{% block body %}
-    <h1>Create new ServiceDay</h1>
+{% block admin_title %}Ajouter un jour de service{% endblock %}
+
+{% block admin_content %}
+    <section class="aka-admin-panel aka-admin-crud-panel">
 
     {{ include('service_day/_form.html.twig') }}
 
-    <a href="{{ path('app_service_day_index') }}">back to list</a>
+    <a class="aka-admin-button aka-admin-button--outline" href="{{ path('app_service_day_index') }}">Retour à la liste</a>
+    </section>
 {% endblock %}

@@ -1,13 +1,16 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}Edit ProductCategory{% endblock %}
+{% block title %}Modifier la catégorie - Chez Aka{% endblock %}
 
-{% block body %}
-    <h1>Edit ProductCategory</h1>
+{% block admin_title %}Modifier la catégorie{% endblock %}
 
-    {{ include('product_category/_form.html.twig', {'button_label': 'Update'}) }}
+{% block admin_content %}
+    <section class="aka-admin-panel aka-admin-crud-panel">
 
-    <a href="{{ path('app_product_category_index') }}">back to list</a>
+    {{ include('product_category/_form.html.twig', {'button_label': 'Enregistrer les modifications'}) }}
+
+    <a class="aka-admin-button aka-admin-button--outline" href="{{ path('app_product_category_index') }}">Retour à la liste</a>
 
     {{ include('product_category/_delete_form.html.twig') }}
+    </section>
 {% endblock %}

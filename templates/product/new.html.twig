@@ -1,11 +1,14 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}New Product{% endblock %}
+{% block title %}Ajouter un produit - Chez Aka{% endblock %}
 
-{% block body %}
-    <h1>Create new Product</h1>
+{% block admin_title %}Ajouter un produit{% endblock %}
+
+{% block admin_content %}
+    <section class="aka-admin-panel aka-admin-crud-panel">
 
     {{ include('product/_form.html.twig') }}
 
-    <a href="{{ path('app_product_index') }}">back to list</a>
+    <a class="aka-admin-button aka-admin-button--outline" href="{{ path('app_product_index') }}">Retour à la liste</a>
+    </section>
 {% endblock %}

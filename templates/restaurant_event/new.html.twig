@@ -1,11 +1,14 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}New RestaurantEvent{% endblock %}
+{% block title %}Ajouter un événement - Chez Aka{% endblock %}
 
-{% block body %}
-    <h1>Create new RestaurantEvent</h1>
+{% block admin_title %}Ajouter un événement{% endblock %}
+
+{% block admin_content %}
+    <section class="aka-admin-panel aka-admin-crud-panel">
 
     {{ include('restaurant_event/_form.html.twig') }}
 
-    <a href="{{ path('app_restaurant_event_index') }}">back to list</a>
+    <a class="aka-admin-button aka-admin-button--outline" href="{{ path('app_restaurant_event_index') }}">Retour à la liste</a>
+    </section>
 {% endblock %}

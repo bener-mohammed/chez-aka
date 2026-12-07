@@ -1,58 +1,61 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}ServiceDay{% endblock %}
+{% block title %}Détail du jour de service - Chez Aka{% endblock %}
 
-{% block body %}
-    <h1>ServiceDay</h1>
+{% block admin_title %}Détail du jour de service{% endblock %}
 
-    <table class="table">
+{% block admin_content %}
+    <section class="aka-admin-panel aka-admin-crud-panel">
+
+    <div class="aka-admin-table-wrapper"><table class="aka-admin-table">
         <tbody>
             <tr>
-                <th>Id</th>
+                <th scope="row">Identifiant</th>
                 <td>{{ service_day.id }}</td>
             </tr>
             <tr>
-                <th>ServiceDate</th>
-                <td>{{ service_day.serviceDate ? service_day.serviceDate|date('Y-m-d') : '' }}</td>
+                <th scope="row">Date du service</th>
+                <td>{{ service_day.serviceDate ? service_day.serviceDate|date('d/m/Y') : '' }}</td>
             </tr>
             <tr>
-                <th>IsOpen</th>
-                <td>{{ service_day.isOpen ? 'Yes' : 'No' }}</td>
+                <th scope="row">Ouvert</th>
+                <td>{{ service_day.isOpen ? 'Oui' : 'Non' }}</td>
             </tr>
             <tr>
-                <th>IndoorCapacity</th>
+                <th scope="row">Capacité intérieure</th>
                 <td>{{ service_day.indoorCapacity }}</td>
             </tr>
             <tr>
-                <th>TerraceCapacity</th>
+                <th scope="row">Capacité terrasse</th>
                 <td>{{ service_day.terraceCapacity }}</td>
             </tr>
             <tr>
-                <th>MaxOnlinePartySize</th>
+                <th scope="row">Personnes maximum par réservation</th>
                 <td>{{ service_day.maxOnlinePartySize }}</td>
             </tr>
             <tr>
-                <th>ClickCollectEnabled</th>
-                <td>{{ service_day.clickCollectEnabled ? 'Yes' : 'No' }}</td>
+                <th scope="row">Click & Collect activé</th>
+                <td>{{ service_day.clickCollectEnabled ? 'Oui' : 'Non' }}</td>
             </tr>
             <tr>
-                <th>ClickCollectOrderLimit</th>
+                <th scope="row">Limite de commandes</th>
                 <td>{{ service_day.clickCollectOrderLimit }}</td>
             </tr>
             <tr>
-                <th>CreatedAt</th>
-                <td>{{ service_day.createdAt ? service_day.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <th scope="row">Date de création</th>
+                <td>{{ service_day.createdAt ? service_day.createdAt|date('d/m/Y à H:i') : '' }}</td>
             </tr>
             <tr>
-                <th>UpdatedAt</th>
-                <td>{{ service_day.updatedAt ? service_day.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <th scope="row">Dernière modification</th>
+                <td>{{ service_day.updatedAt ? service_day.updatedAt|date('d/m/Y à H:i') : '' }}</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
-    <a href="{{ path('app_service_day_index') }}">back to list</a>
+    <a class="aka-admin-button aka-admin-button--outline" href="{{ path('app_service_day_index') }}">Retour à la liste</a>
 
-    <a href="{{ path('app_service_day_edit', {'id': service_day.id}) }}">edit</a>
+    <a class="aka-admin-button aka-admin-button--outline" href="{{ path('app_service_day_edit', {'id': service_day.id}) }}">Modifier</a>
 
     {{ include('service_day/_delete_form.html.twig') }}
+    </section>
 {% endblock %}

@@ -1,54 +1,57 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/layout.html.twig' %}
 
-{% block title %}RestaurantEvent{% endblock %}
+{% block title %}Détail de l'événement - Chez Aka{% endblock %}
 
-{% block body %}
-    <h1>RestaurantEvent</h1>
+{% block admin_title %}Détail de l'événement{% endblock %}
 
-    <table class="table">
+{% block admin_content %}
+    <section class="aka-admin-panel aka-admin-crud-panel">
+
+    <div class="aka-admin-table-wrapper"><table class="aka-admin-table">
         <tbody>
             <tr>
-                <th>Id</th>
+                <th scope="row">Identifiant</th>
                 <td>{{ restaurant_event.id }}</td>
             </tr>
             <tr>
-                <th>Title</th>
+                <th scope="row">Titre</th>
                 <td>{{ restaurant_event.title }}</td>
             </tr>
             <tr>
-                <th>Description</th>
+                <th scope="row">Description</th>
                 <td>{{ restaurant_event.description }}</td>
             </tr>
             <tr>
-                <th>StartDatetime</th>
-                <td>{{ restaurant_event.startDatetime ? restaurant_event.startDatetime|date('Y-m-d H:i:s') : '' }}</td>
+                <th scope="row">Date et heure de début</th>
+                <td>{{ restaurant_event.startDatetime ? restaurant_event.startDatetime|date('d/m/Y à H:i') : '' }}</td>
             </tr>
             <tr>
-                <th>EndDatetime</th>
-                <td>{{ restaurant_event.endDatetime ? restaurant_event.endDatetime|date('Y-m-d H:i:s') : '' }}</td>
+                <th scope="row">Date et heure de fin</th>
+                <td>{{ restaurant_event.endDatetime ? restaurant_event.endDatetime|date('d/m/Y à H:i') : '' }}</td>
             </tr>
             <tr>
-                <th>ImagePath</th>
+                <th scope="row">Chemin de l'image</th>
                 <td>{{ restaurant_event.imagePath }}</td>
             </tr>
             <tr>
-                <th>IsPublished</th>
-                <td>{{ restaurant_event.isPublished ? 'Yes' : 'No' }}</td>
+                <th scope="row">Publié</th>
+                <td>{{ restaurant_event.isPublished ? 'Oui' : 'Non' }}</td>
             </tr>
             <tr>
-                <th>CreatedAt</th>
-                <td>{{ restaurant_event.createdAt ? restaurant_event.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                <th scope="row">Date de création</th>
+                <td>{{ restaurant_event.createdAt ? restaurant_event.createdAt|date('d/m/Y à H:i') : '' }}</td>
             </tr>
             <tr>
-                <th>UpdatedAt</th>
-                <td>{{ restaurant_event.updatedAt ? restaurant_event.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+                <th scope="row">Dernière modification</th>
+                <td>{{ restaurant_event.updatedAt ? restaurant_event.updatedAt|date('d/m/Y à H:i') : '' }}</td>
             </tr>
         </tbody>
-    </table>
+    </table></div>
 
-    <a href="{{ path('app_restaurant_event_index') }}">back to list</a>
+    <a class="aka-admin-button aka-admin-button--outline" href="{{ path('app_restaurant_event_index') }}">Retour à la liste</a>
 
-    <a href="{{ path('app_restaurant_event_edit', {'id': restaurant_event.id}) }}">edit</a>
+    <a class="aka-admin-button aka-admin-button--outline" href="{{ path('app_restaurant_event_edit', {'id': restaurant_event.id}) }}">Modifier</a>
 
     {{ include('restaurant_event/_delete_form.html.twig') }}
+    </section>
 {% endblock %}
